@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Compass, Layers, Rocket } from "lucide-react";
+import { ArrowUpRight, Compass, Layers, MapPin, Rocket } from "lucide-react";
 
 const experiences: Array<{
   id: number;
@@ -11,14 +11,16 @@ const experiences: Array<{
   logo?: string;
   logoAlt?: string;
   monogram?: string;
-  location?: string;
+  location: string;
+  yearLabel: string;
+  accent: string;
+  tint: string;
   positions: Array<{
     title: string;
     type: string;
     duration: string;
   }>;
-  description?: string;
-  highlights?: string[];
+  highlights: string[];
   technologies: string[];
 }> = [
   {
@@ -28,11 +30,14 @@ const experiences: Array<{
     logo: "/drstone_logo.png",
     logoAlt: "DR Stone",
     location: "Casablanca, Morocco",
+    yearLabel: "2026",
+    accent: "#4285F4",
+    tint: "bg-[#4285F4]/12 text-[#1A56DB] dark:text-[#8AB4F8]",
     positions: [
       {
         title: "Full Stack Developer",
         type: "Full-time",
-        duration: "Apr 2026 — Oct 2026 · Casablanca, Morocco",
+        duration: "Apr 2026 — Oct 2026 · 7 mos",
       },
     ],
     highlights: [
@@ -54,6 +59,10 @@ const experiences: Array<{
     company: "Open Development and Education Ltd.",
     logo: "/opendeved_icon.png",
     logoAlt: "Open Development and Education Ltd.",
+    location: "Remote",
+    yearLabel: "2023 — 2025",
+    accent: "#34A853",
+    tint: "bg-[#34A853]/12 text-[#137333] dark:text-[#81C995]",
     positions: [
       {
         title: "Full-stack Developer",
@@ -66,8 +75,11 @@ const experiences: Array<{
         duration: "Nov 2023 — Apr 2024 · 6 mos",
       },
     ],
-    description:
-      "Developed and maintained full-stack web applications using modern technologies. Worked extensively with Next.js for frontend development and NestJS for backend services, delivering complete solutions that enhanced user experience and system performance.",
+    highlights: [
+      "Developed and maintained production full-stack web applications using Next.js on the frontend and NestJS for backend services.",
+      "Promoted from Internship to Full-time Developer after consistently shipping reliable, high-impact features.",
+      "Collaborated across engineering and product teams to improve user experience, API performance, and code maintainability.",
+    ],
     technologies: [
       "Next.js",
       "NestJS",
@@ -82,6 +94,10 @@ const experiences: Array<{
     company: "A-DigitArt",
     logo: "/a_digitart_logo.jpeg",
     logoAlt: "A-DigitArt",
+    location: "Morocco",
+    yearLabel: "2023",
+    accent: "#E8710A",
+    tint: "bg-[#E8710A]/12 text-[#B45309] dark:text-[#FDBA74]",
     positions: [
       {
         title: "Full-stack Developer",
@@ -89,8 +105,10 @@ const experiences: Array<{
         duration: "Apr 2023 — Jun 2023 · 3 mos",
       },
     ],
-    description:
-      "Contributed to full-stack development projects, gaining valuable experience in web application development and modern development practices.",
+    highlights: [
+      "Contributed to client-facing web applications built with Next.js and headless CMS workflows powered by Strapi.",
+      "Configured and deployed production services behind Nginx while following modern full-stack engineering practices.",
+    ],
     technologies: [
       "Next.js",
       "Strapi",
@@ -223,13 +241,13 @@ export default function About() {
           </div>
         </motion.div>
 
-        {/* Experience */}
+        {/* Experience — Visual Timeline + Elevated Role Cards */}
         <motion.div
           initial={{ opacity: 0.4, filter: "blur(6px)", y: 20 }}
           whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-10"
+          className="space-y-12"
         >
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
@@ -240,82 +258,209 @@ export default function About() {
             </p>
           </div>
 
-          <div className="space-y-5 max-w-4xl mx-auto">
-            {experiences.map((exp) => (
-              <article
+          <div className="relative space-y-8">
+            {/* Vertical dashed timeline rail (Desktop) */}
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute left-[10.25rem] -translate-x-1/2 top-7 bottom-7 w-0 border-l-2 border-dashed border-foreground/12"
+            />
+
+            {experiences.map((exp, expIdx) => (
+              <motion.div
                 key={exp.id}
-                className="tabletop-card rounded-[1.75rem] p-6 sm:p-8 space-y-5 hover:-translate-y-0.5 transition-transform duration-200"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.45,
+                  delay: expIdx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="grid grid-cols-1 md:grid-cols-[9rem_2.5rem_1fr] gap-4 md:gap-0 items-start"
               >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl border border-foreground/10 bg-background flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
-                    {exp.logo ? (
-                      <Image
-                        src={exp.logo}
-                        alt={exp.logoAlt || exp.company}
-                        width={36}
-                        height={36}
-                        className="object-contain rounded-lg"
-                      />
-                    ) : (
-                      <span className="font-heading font-bold text-base text-foreground">
-                        {exp.monogram || exp.company.slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
-                      {exp.url ? (
-                        <a
-                          href={exp.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 hover:text-[#4285F4] transition-colors duration-150"
-                        >
-                          <span>{exp.company}</span>
-                          <ArrowUpRight className="w-4 h-4 text-muted-foreground" />
-                        </a>
-                      ) : (
-                        exp.company
-                      )}
-                    </h3>
-                    <div className="mt-1.5 space-y-1.5">
-                      {exp.positions.map((pos, idx) => (
-                        <div
-                          key={idx}
-                          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm"
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className="text-foreground font-medium">
-                              {pos.title}
-                            </span>
-                            <span className="text-muted-foreground">·</span>
-                            <span className="text-muted-foreground">
-                              {pos.type}
-                            </span>
-                          </div>
-                          <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                            {pos.duration}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                {/* Left Rail: Year & Location */}
+                <div className="md:pt-6 md:pr-4 md:text-right flex md:flex-col items-center md:items-end justify-between gap-2">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-card border border-foreground/10 font-mono text-xs font-semibold text-foreground tabular-nums shadow-xs">
+                    {exp.yearLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+                    <MapPin className="w-3 h-3" />
+                    {exp.location}
+                  </span>
                 </div>
 
-                {exp.highlights && exp.highlights.length > 0 ? (
-                  <ul className="space-y-2 text-sm sm:text-base text-muted-foreground leading-relaxed list-disc pl-5 marker:text-[#4285F4]/70">
-                    {exp.highlights.map((item, idx) => (
-                      <li key={idx}>{item}</li>
+                {/* Center Rail: Color-coded Node */}
+                <div className="hidden md:flex justify-center pt-7 relative z-10">
+                  <span
+                    className="w-4 h-4 rounded-full ring-4 ring-background shadow-sm"
+                    style={{ backgroundColor: exp.accent }}
+                  />
+                </div>
+
+                {/* Right: Elevated Tabletop Role Card */}
+                <article className="tabletop-card rounded-[1.75rem] p-6 sm:p-8 space-y-6 hover:-translate-y-0.5 transition-transform duration-200">
+                  {/* Card Header */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div className="flex items-start gap-4">
+                      <div className="w-13 h-13 rounded-2xl border border-foreground/10 bg-background flex items-center justify-center overflow-hidden flex-shrink-0 p-2">
+                        {exp.logo ? (
+                          <Image
+                            src={exp.logo}
+                            alt={exp.logoAlt || exp.company}
+                            width={38}
+                            height={38}
+                            className="object-contain rounded-lg"
+                          />
+                        ) : (
+                          <span className="font-heading font-bold text-base text-foreground">
+                            {exp.monogram ||
+                              exp.company.slice(0, 2).toUpperCase()}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="space-y-1">
+                        <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                          {exp.url ? (
+                            <a
+                              href={exp.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 hover:text-[#4285F4] transition-colors duration-150"
+                            >
+                              <span>{exp.company}</span>
+                              <ArrowUpRight className="w-4 h-4 text-muted-foreground" />
+                            </a>
+                          ) : (
+                            exp.company
+                          )}
+                        </h3>
+                        <p className="text-sm font-medium text-muted-foreground">
+                          {exp.positions[0].title}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`self-start inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${exp.tint}`}
+                    >
+                      {exp.positions[0].type}
+                    </span>
+                  </div>
+
+                  {/* Role Progression Bar (single or multi-position) */}
+                  <div
+                    className={`grid gap-2.5 ${
+                      exp.positions.length > 1
+                        ? "grid-cols-1 sm:grid-cols-2"
+                        : "grid-cols-1"
+                    }`}
+                  >
+                    {exp.positions.map((pos, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-background border border-foreground/8 text-xs"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: exp.accent }}
+                          />
+                          <span className="font-medium text-foreground truncate">
+                            {pos.type}
+                          </span>
+                        </div>
+                        <span className="font-mono text-muted-foreground tabular-nums whitespace-nowrap">
+                          {pos.duration}
+                        </span>
+                      </div>
                     ))}
-                  </ul>
-                ) : exp.description ? (
-                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    {exp.description}
-                  </p>
-                ) : null}
+                  </div>
+
+                  {/* Nested Warm Impact Container */}
+                  <div className="rounded-2xl bg-background p-4 sm:p-5 border border-foreground/8 space-y-3">
+                    {exp.highlights.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-start gap-3 text-sm sm:text-[15px] text-muted-foreground leading-relaxed"
+                      >
+                        <span
+                          className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                          style={{ backgroundColor: exp.accent }}
+                        />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Tech Stack Pills */}
+                  <div className="flex flex-wrap gap-2">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-xs px-3 py-1 rounded-full bg-background border border-foreground/10 text-muted-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Education */}
+        <motion.div
+          initial={{ opacity: 0.4, filter: "blur(6px)", y: 20 }}
+          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-8"
+        >
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2 className="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
+              Education
+            </h2>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            {education.map((edu) => (
+              <article
+                key={edu.id}
+                className="tabletop-card rounded-[1.75rem] p-6 sm:p-8 space-y-5"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-13 h-13 rounded-2xl border border-foreground/10 bg-white flex items-center justify-center overflow-hidden flex-shrink-0 p-2">
+                      <Image
+                        src={edu.logo}
+                        alt={edu.logoAlt}
+                        width={38}
+                        height={38}
+                        className="object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-xl font-bold text-foreground">
+                        {edu.institution}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mt-0.5">
+                        {edu.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full bg-[#00ACC1]/12 text-[#0E7490] dark:text-[#67E8F9] font-mono text-xs font-medium tabular-nums">
+                    {edu.startDate}
+                  </span>
+                </div>
+
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {edu.description}
+                </p>
 
                 <div className="flex flex-wrap gap-2">
-                  {exp.technologies.map((tech) => (
+                  {edu.technologies.map((tech) => (
                     <span
                       key={tech}
                       className="font-mono text-xs px-3 py-1 rounded-full bg-background border border-foreground/10 text-muted-foreground"
@@ -327,62 +472,6 @@ export default function About() {
               </article>
             ))}
           </div>
-        </motion.div>
-
-        {/* Education */}
-        <motion.div
-          initial={{ opacity: 0.4, filter: "blur(6px)", y: 20 }}
-          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl mx-auto"
-        >
-          {education.map((edu) => (
-            <article
-              key={edu.id}
-              className="tabletop-card rounded-[1.75rem] p-6 sm:p-8 space-y-5"
-            >
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl border border-foreground/10 bg-white flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
-                  <Image
-                    src={edu.logo}
-                    alt={edu.logoAlt}
-                    width={36}
-                    height={36}
-                    className="object-contain"
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                    <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
-                      {edu.institution}
-                    </h3>
-                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                      {edu.startDate}
-                    </span>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-0.5">
-                    {edu.subtitle}
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {edu.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {edu.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="font-mono text-xs px-3 py-1 rounded-full bg-background border border-foreground/10 text-muted-foreground"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
         </motion.div>
       </div>
     </section>
