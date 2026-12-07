@@ -97,7 +97,7 @@ export default function Hero() {
             >
               {active.word}
             </span>
-            A developer to{" "}
+            Let&apos;s{" "}
             <span
               className={`inline-flex items-center justify-center align-baseline relative mx-1 px-4 sm:px-5 rounded-2xl -rotate-[1.5deg] transition-colors duration-350 ${active.bg}`}
             >
@@ -129,9 +129,9 @@ export default function Hero() {
                 </AnimatePresence>
               </motion.span>
             </span>{" "}
-            modern products{" "}
+            modern products that{" "}
             <span className="relative inline-block">
-              together
+              stand out
               <svg
                 viewBox="0 0 220 14"
                 fill="none"
@@ -161,7 +161,8 @@ export default function Hero() {
           <p className="text-lg sm:text-2xl text-muted-foreground leading-relaxed max-w-2xl mx-auto text-balance">
             Hi, I&apos;m{" "}
             <span className="text-foreground font-medium">{heroData.name}</span>{" "}
-            — {heroData.tagline} {heroData.description}
+            — I combine clean engineering and sharp product design to create
+            software that works seamlessly.
           </p>
 
           {/* Pill CTAs */}
