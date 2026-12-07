@@ -1,11 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   const navItems = [
     { name: "About", href: "#about" },
@@ -14,11 +18,20 @@ export default function Navigation() {
     { name: "Contact", href: "#contact" },
   ];
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMenuOpen(false);
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    setIsMenuOpen(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      const element = document.querySelector(href);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      e.preventDefault();
+      router.push(href === "#home" ? "/" : `/${href}`);
     }
   };
 
@@ -28,14 +41,11 @@ export default function Navigation() {
         aria-label="Primary"
         className="max-w-5xl mx-auto px-6 sm:px-10 py-4 sm:py-5 flex items-center justify-between"
       >
-        {/* Brand + Subtle Badge (Tabletop-inspired) */}
-        <a
+        {/* Brand + Subtle Badge */}
+        <Link
           id="nav-logo"
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection("#home");
-          }}
+          href="/"
+          onClick={(e) => handleNavClick(e, "#home")}
           className="inline-flex items-center gap-2.5 group"
         >
           <span className="font-heading text-lg sm:text-xl font-bold tracking-tight text-foreground">
@@ -44,24 +54,29 @@ export default function Navigation() {
           <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md border border-foreground/20 font-mono text-[11px] font-medium text-muted-foreground">
             Portfolio
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Links + Theme Toggle */}
         <div className="hidden md:flex items-center gap-2">
           <div className="flex items-center gap-1 mr-2">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-                className="px-3.5 py-1.5 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors duration-200"
-              >
-                {item.name}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isProjectsActive =
+                item.href === "#projects" && pathname.startsWith("/projects");
+              return (
+                <a
+                  key={item.name}
+                  href={pathname === "/" ? item.href : `/${item.href}`}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 ${
+                    isProjectsActive
+                      ? "bg-foreground/10 text-foreground"
+                      : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+                  }`}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
           </div>
           <ThemeToggle />
         </div>
@@ -93,11 +108,8 @@ export default function Navigation() {
             {navItems.map((item) => (
               <a
                 key={item.name}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
+                href={pathname === "/" ? item.href : `/${item.href}`}
+                onClick={(e) => handleNavClick(e, item.href)}
                 className="px-4 py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors duration-200"
               >
                 {item.name}

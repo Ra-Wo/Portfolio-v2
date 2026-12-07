@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
+import Navigation from "@/components/Navigation";
 import { client, projectsQuery, urlFor, type Project } from "@/lib/sanity";
 
 export const metadata: Metadata = {
@@ -36,21 +36,16 @@ export default async function ProjectsPage() {
       className="min-h-screen bg-background text-foreground"
       suppressHydrationWarning
     >
-      {/* Top Bar */}
-      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
-          </Link>
-          <ThemeToggle />
-        </div>
-      </header>
+      <Navigation />
 
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24">
+      <main className="max-w-5xl mx-auto px-6 sm:px-10 pt-28 sm:pt-36 pb-20 sm:pb-24">
+        <Link
+          href="/#projects"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150 mb-8"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to Home</span>
+        </Link>
         {/* Page Header */}
         <div className="max-w-2xl space-y-4 mb-16">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
