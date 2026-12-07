@@ -97,14 +97,14 @@ export default function Hero() {
             >
               {active.word}
             </span>
-            A developer to{" "}
+            Let&apos;s{" "}
             <span
-              className={`inline-flex items-center justify-center align-baseline relative mx-1 px-4 sm:px-5 py-0.5 sm:py-1 rounded-2xl -rotate-[1.5deg] transition-colors duration-350 ${active.bg}`}
+              className={`inline-flex items-center justify-center align-baseline relative mx-1 px-4 sm:px-5 rounded-2xl -rotate-[1.5deg] transition-colors duration-350 ${active.bg}`}
             >
               <motion.span
                 animate={wordWidth !== null ? { width: wordWidth } : undefined}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="relative inline-block overflow-hidden h-[1.15em] rotate-[1.5deg]"
+                className="relative inline-block overflow-hidden h-[1.32em] leading-[1.28] rotate-[1.5deg]"
                 style={wordWidth === null ? { width: "auto" } : undefined}
               >
                 {wordWidth === null && (
@@ -129,9 +129,9 @@ export default function Hero() {
                 </AnimatePresence>
               </motion.span>
             </span>{" "}
-            modern products{" "}
+            modern products that{" "}
             <span className="relative inline-block">
-              together
+              stand out
               <svg
                 viewBox="0 0 220 14"
                 fill="none"
@@ -161,7 +161,8 @@ export default function Hero() {
           <p className="text-lg sm:text-2xl text-muted-foreground leading-relaxed max-w-2xl mx-auto text-balance">
             Hi, I&apos;m{" "}
             <span className="text-foreground font-medium">{heroData.name}</span>{" "}
-            — {heroData.tagline} {heroData.description}
+            — I combine clean engineering and sharp product design to create
+            software that works seamlessly.
           </p>
 
           {/* Pill CTAs */}
