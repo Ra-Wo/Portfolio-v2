@@ -1,7 +1,7 @@
 "use client";
 
 import RichText from "@/components/ui/rich-text";
-import { ThemeToggle } from "@/components/theme-toggle";
+import Navigation from "@/components/Navigation";
 import { urlFor, type Project } from "@/lib/sanity";
 import {
   ArrowLeft,
@@ -83,30 +83,18 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
   return (
     <div className="min-h-screen w-full bg-background text-foreground">
-      {/* Sticky Header */}
-      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+      <Navigation />
+
+      <main className="max-w-5xl mx-auto px-6 sm:px-10 pt-28 sm:pt-36 pb-20 sm:pb-24">
+        <div className="flex items-center justify-between gap-4 mb-8">
           <Link
-            href="/#projects"
+            href="/projects"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
+            <span>All Projects</span>
           </Link>
-
-          <div className="flex items-center gap-6">
-            <Link
-              href="/projects"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
-            >
-              All Projects
-            </Link>
-            <ThemeToggle />
-          </div>
         </div>
-      </header>
-
-      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24">
         {/* Header Metadata & Title */}
         <div className="max-w-3xl space-y-6 mb-12">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
