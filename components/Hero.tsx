@@ -1,10 +1,22 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import Image from "next/image";
 import { socialLinks, contactInfo, heroData } from "@/lib/data";
 
+const rotatingVerbs = ["build", "design", "ship", "craft", "scale"];
+
 export default function Hero() {
+  const [verbIndex, setVerbIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVerbIndex((prev) => (prev + 1) % rotatingVerbs.length);
+    }, 2400);
+    return () => clearInterval(interval);
+  }, []);
+
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
@@ -26,19 +38,25 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="pt-32 pb-24 sm:pt-40 sm:pb-32 bg-background"
+      className="pt-32 pb-20 sm:pt-40 sm:pb-28 bg-background"
     >
       <div className="max-w-5xl mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Editorial Copy */}
+          {/* Editorial Copy with Kinetic Verb */}
           <div className="lg:col-span-8 space-y-8">
             <div className="space-y-4">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                {heroData.role}
+                {heroData.name} · {heroData.role}
               </p>
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-[-0.025em] text-foreground">
-                {heroData.greeting}{" "}
-                <span className="italic text-accent-brand">{heroData.name}</span>
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.03] tracking-[-0.025em] text-foreground">
+                I{" "}
+                <span
+                  key={rotatingVerbs[verbIndex]}
+                  className="inline-block italic text-accent-brand transition-all duration-300"
+                >
+                  {rotatingVerbs[verbIndex]}
+                </span>{" "}
+                thoughtful web &amp; mobile products.
               </h1>
             </div>
 
@@ -46,13 +64,13 @@ export default function Hero() {
               {heroData.tagline} {heroData.description}
             </p>
 
-            {/* Primary & Secondary Actions */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* Tactile Pill CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <button
                 id="hero-contact-btn"
                 type="button"
                 onClick={() => scrollToSection(heroData.buttons.contact.href)}
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity duration-200 cursor-pointer"
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer shadow-sm"
               >
                 <span>{heroData.buttons.contact.text}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
@@ -62,7 +80,7 @@ export default function Hero() {
                 id="hero-resume-btn"
                 type="button"
                 onClick={downloadResume}
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-border bg-card text-foreground text-sm font-medium hover:border-foreground/40 transition-colors duration-200 cursor-pointer"
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-border bg-card text-foreground text-sm font-medium hover:border-foreground/40 hover:bg-muted/50 active:scale-[0.98] transition-all duration-200 cursor-pointer"
               >
                 <Download className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors duration-200" />
                 <span>{heroData.buttons.resume.text}</span>
@@ -70,7 +88,7 @@ export default function Hero() {
             </div>
 
             {/* Understated Social Row */}
-            <div className="flex items-center gap-6 pt-4 border-t border-border/70 max-w-md">
+            <div className="flex flex-wrap items-center gap-6 pt-5 border-t border-border/70 max-w-md">
               {socialLinks.slice(0, 2).map((social) => {
                 const IconComponent = social.icon;
                 return (
@@ -96,23 +114,22 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Editorial Portrait */}
+          {/* Tactile Framed Portrait Card */}
           <div className="lg:col-span-4 flex justify-start lg:justify-end">
-            <div className="relative">
-              <div className="w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-2xl overflow-hidden border border-border bg-card p-1.5 shadow-sm">
-                <div className="relative w-full h-full rounded-xl overflow-hidden">
-                  <Image
-                    src={heroData.avatar}
-                    alt={heroData.name}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
+            <div className="p-3 rounded-3xl border border-border bg-card shadow-sm">
+              <div className="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-60 lg:h-60 rounded-2xl overflow-hidden bg-muted">
+                <Image
+                  src={heroData.avatar}
+                  alt={heroData.name}
+                  fill
+                  className="object-cover"
+                  priority
+                />
               </div>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground text-left lg:text-right">
-                Based in Morocco
-              </p>
+              <div className="mt-3 px-1 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <span>Casablanca, MA</span>
+                <span className="text-accent-brand">Available</span>
+              </div>
             </div>
           </div>
         </div>

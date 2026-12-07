@@ -174,6 +174,42 @@ export default function About() {
           </div>
         </div>
 
+        {/* 3-Step Approach (Tabletop-inspired) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              step: "1",
+              title: "Architect clearly",
+              body: "Break complex requirements into clean data models, API contracts, and reusable UI primitives.",
+            },
+            {
+              step: "2",
+              title: "Build with craft",
+              body: "Deliver responsive web and cross-platform mobile interfaces with smooth state and accessibility.",
+            },
+            {
+              step: "3",
+              title: "Ship & iterate",
+              body: "Deploy fast, measure real usage, and refine performance and UX with every release.",
+            },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="p-6 rounded-2xl border border-border bg-card space-y-3"
+            >
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border bg-background font-mono text-xs text-accent-brand">
+                {item.step}
+              </span>
+              <h3 className="font-serif text-2xl text-foreground">
+                {item.title}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {item.body}
+              </p>
+            </div>
+          ))}
+        </div>
+
         {/* Experience */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-16 border-t border-border/70">
           <div className="lg:col-span-4">

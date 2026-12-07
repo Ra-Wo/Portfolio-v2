@@ -103,7 +103,7 @@ export default function Projects() {
             return (
               <article
                 key={project._id || index}
-                className="group flex flex-col rounded-xl border border-border bg-card overflow-hidden hover:border-foreground/30 transition-colors duration-200"
+                className="group flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-foreground/30 hover:-translate-y-1 transition-all duration-200 shadow-xs"
               >
                 <Link
                   href={`/projects/${project.slug.current}`}

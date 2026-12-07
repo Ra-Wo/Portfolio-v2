@@ -157,7 +157,8 @@ export default function Contact() {
       className="py-24 sm:py-32 border-t border-border bg-background"
     >
       <div className="max-w-5xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="p-8 sm:p-12 lg:p-14 rounded-3xl border border-border bg-card">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
           {/* Left Column — Editorial Intro & Contact Info */}
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-4">
@@ -222,7 +223,7 @@ export default function Contact() {
 
           {/* Right Column — Clean Editorial Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-xl border border-border bg-card">
+            <div className="p-6 sm:p-8 rounded-2xl border border-border bg-background">
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
@@ -362,6 +363,7 @@ export default function Contact() {
                 </button>
               </form>
             </div>
+          </div>
           </div>
         </div>
       </div>
