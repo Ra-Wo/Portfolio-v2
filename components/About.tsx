@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 const experiences: Array<{
   id: number;
   company: string;
+  url?: string;
   logo?: string;
   logoAlt?: string;
   monogram?: string;
@@ -21,7 +23,9 @@ const experiences: Array<{
   {
     id: 0,
     company: "DR Stone",
-    monogram: "DS",
+    url: "https://www.drstone.ma/",
+    logo: "/drstone_logo.png",
+    logoAlt: "DR Stone",
     location: "Casablanca, Morocco",
     positions: [
       {
@@ -205,7 +209,19 @@ export default function About() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="font-sans text-lg font-medium text-foreground">
-                      {exp.company}
+                      {exp.url ? (
+                        <a
+                          href={exp.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 hover:text-accent-brand transition-colors duration-150"
+                        >
+                          <span>{exp.company}</span>
+                          <ArrowUpRight className="w-4 h-4 text-muted-foreground" />
+                        </a>
+                      ) : (
+                        exp.company
+                      )}
                     </h4>
                     <div className="mt-2 space-y-2">
                       {exp.positions.map((pos, idx) => (
