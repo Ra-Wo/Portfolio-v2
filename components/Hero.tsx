@@ -99,12 +99,12 @@ export default function Hero() {
             </span>
             Let&apos;s{" "}
             <span
-              className={`inline-flex items-center justify-center align-baseline relative mx-1 px-4 sm:px-5 py-0.5 sm:py-1 rounded-2xl -rotate-[1.5deg] transition-colors duration-350 ${active.bg}`}
+              className={`inline-flex items-center justify-center align-baseline relative mx-1 px-4 sm:px-5 rounded-2xl -rotate-[1.5deg] transition-colors duration-350 ${active.bg}`}
             >
               <motion.span
                 animate={wordWidth !== null ? { width: wordWidth } : undefined}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="relative inline-block overflow-hidden h-[1.15em] rotate-[1.5deg]"
+                className="relative inline-block overflow-hidden h-[1.32em] leading-[1.28] rotate-[1.5deg]"
                 style={wordWidth === null ? { width: "auto" } : undefined}
               >
                 {wordWidth === null && (
