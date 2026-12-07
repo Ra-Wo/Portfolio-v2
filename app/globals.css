@@ -4,8 +4,8 @@
 
 @theme inline {
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-heading: var(--font-instrument-serif), Georgia, serif;
+  --font-heading: var(--font-plus-jakarta), var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-plus-jakarta), var(--font-dm-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
   --color-background: hsl(var(--background));
@@ -35,52 +35,52 @@
 }
 
 :root {
-  /* Light mode — Warm Editorial Paper & Charcoal Ink */
-  --background: 40 25% 97.5%;
-  --foreground: 30 8% 10%;
-  --card: 40 30% 99.5%;
-  --card-foreground: 30 8% 10%;
-  --popover: 40 30% 99.5%;
-  --popover-foreground: 30 8% 10%;
-  --primary: 30 8% 10%;
-  --primary-foreground: 40 25% 97.5%;
-  --secondary: 38 14% 92%;
-  --secondary-foreground: 30 8% 15%;
-  --muted: 38 14% 93%;
-  --muted-foreground: 30 5% 42%;
-  --accent: 38 16% 91%;
-  --accent-foreground: 30 8% 10%;
-  --accent-brand: 16 62% 44%;
-  --destructive: 0 65% 48%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 36 12% 87%;
-  --input: 36 12% 84%;
-  --ring: 30 8% 15%;
-  --radius: 0.5rem;
+  /* Light mode — Warm Cream Canvas (#F7F7F2) & Pure White Elevated Cards */
+  --background: 60 20% 96%;
+  --foreground: 0 0% 20%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 20%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 20%;
+  --primary: 0 0% 20%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 60 12% 92%;
+  --secondary-foreground: 0 0% 20%;
+  --muted: 60 14% 93%;
+  --muted-foreground: 220 9% 46%;
+  --accent: 60 12% 91%;
+  --accent-foreground: 0 0% 20%;
+  --accent-brand: 217 89% 61%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 13% 89%;
+  --input: 220 13% 86%;
+  --ring: 217 89% 61%;
+  --radius: 1rem;
 }
 
 .dark {
-  /* Dark mode — Deep Matte Obsidian & Warm Off-White Ink */
-  --background: 30 6% 6.5%;
-  --foreground: 40 20% 94%;
-  --card: 30 6% 9.5%;
-  --card-foreground: 40 20% 94%;
-  --popover: 30 6% 9.5%;
-  --popover-foreground: 40 20% 94%;
-  --primary: 40 20% 94%;
-  --primary-foreground: 30 6% 7%;
-  --secondary: 30 5% 14%;
-  --secondary-foreground: 40 16% 90%;
-  --muted: 30 5% 13%;
-  --muted-foreground: 36 6% 60%;
-  --accent: 30 5% 15%;
-  --accent-foreground: 40 20% 94%;
-  --accent-brand: 16 64% 60%;
-  --destructive: 0 62% 45%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 30 5% 17%;
-  --input: 30 5% 20%;
-  --ring: 40 20% 85%;
+  /* Dark mode — Deep Slate Obsidian (#111214) & Elevated Charcoal Cards (#16171A) */
+  --background: 220 9% 7%;
+  --foreground: 0 0% 90%;
+  --card: 225 8% 9.5%;
+  --card-foreground: 0 0% 90%;
+  --popover: 225 8% 9.5%;
+  --popover-foreground: 0 0% 90%;
+  --primary: 0 0% 92%;
+  --primary-foreground: 220 9% 7%;
+  --secondary: 225 7% 14%;
+  --secondary-foreground: 0 0% 90%;
+  --muted: 225 7% 13%;
+  --muted-foreground: 0 0% 64%;
+  --accent: 225 7% 16%;
+  --accent-foreground: 0 0% 90%;
+  --accent-brand: 217 89% 65%;
+  --destructive: 0 65% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 225 6% 18%;
+  --input: 225 6% 22%;
+  --ring: 217 89% 65%;
 }
 
 html {
@@ -96,27 +96,43 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Editorial typography defaults */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
-/* Subtle paper grain surface texture */
-.editorial-surface {
+/* Tabletop-inspired elevated card surface with crisp ring + multi-layer diffused shadow */
+.tabletop-card {
   background-color: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.075),
+    0 18px 42px -12px rgba(15, 23, 42, 0.085),
+    0 4px 14px -3px rgba(15, 23, 42, 0.045);
 }
 
-/* Editorial hairline divider */
-.editorial-rule {
-  border-color: hsl(var(--border));
+.dark .tabletop-card {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 22px 48px -12px rgba(0, 0, 0, 0.55),
+    0 4px 14px -3px rgba(0, 0, 0, 0.35);
+}
+
+/* Frosted gradient header mask */
+.tabletop-header {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--background) / 0.92) 0%,
+    hsl(var(--background) / 0.65) 62%,
+    transparent 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 /* Subtle scrollbar */
@@ -137,7 +153,6 @@ h6 {
   background: hsl(var(--muted-foreground) / 0.5);
 }
 
-/* Line clamp utilities */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

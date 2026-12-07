@@ -73,41 +73,31 @@ export default function Projects() {
   }
 
   return (
-    <section
-      id="projects"
-      className="py-24 sm:py-32 border-t border-border bg-background"
-    >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
-        {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-16">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
-              03 / Selected Work
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-foreground leading-[1.08]">
-              Featured Projects
-            </h2>
-          </div>
-          <div className="lg:col-span-8 flex items-end justify-between gap-6">
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-light max-w-xl">
-              A curated selection of recent applications and experiments built
-              with modern web technologies.
-            </p>
-          </div>
+    <section id="projects" className="py-20 sm:py-28 bg-background">
+      <div className="max-w-5xl mx-auto px-6 sm:px-10">
+        {/* Centered Header */}
+        <div className="text-center max-w-2xl mx-auto space-y-4 mb-14">
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
+            Featured Projects
+          </h2>
+          <p className="text-base sm:text-xl text-muted-foreground leading-relaxed text-balance">
+            A curated selection of recent applications and experiments built
+            with modern web technologies.
+          </p>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {projects.slice(0, 9).map((project, index) => {
             const imageUrl = getImageUrl(project.image);
             return (
               <article
                 key={project._id || index}
-                className="group flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-foreground/30 hover:-translate-y-1 transition-all duration-200 shadow-xs"
+                className="group tabletop-card flex flex-col rounded-[1.75rem] overflow-hidden hover:-translate-y-1 transition-all duration-200"
               >
                 <Link
                   href={`/projects/${project.slug.current}`}
-                  className="block relative aspect-[16/10] overflow-hidden bg-muted border-b border-border"
+                  className="block relative aspect-[16/10] overflow-hidden bg-muted"
                 >
                   {imageUrl ? (
                     <Image

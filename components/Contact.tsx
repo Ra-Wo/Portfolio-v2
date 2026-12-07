@@ -152,12 +152,9 @@ export default function Contact() {
     "w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-foreground transition-colors duration-150";
 
   return (
-    <section
-      id="contact"
-      className="py-24 sm:py-32 border-t border-border bg-background"
-    >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
-        <div className="p-8 sm:p-12 lg:p-14 rounded-3xl border border-border bg-card">
+    <section id="contact" className="py-20 sm:py-28 bg-background">
+      <div className="max-w-5xl mx-auto px-6 sm:px-10">
+        <div className="tabletop-card p-8 sm:p-12 lg:p-14 rounded-[2.5rem] sm:rounded-[3rem]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
           {/* Left Column — Editorial Intro & Contact Info */}
           <div className="lg:col-span-5 space-y-10">

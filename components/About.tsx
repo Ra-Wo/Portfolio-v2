@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Compass, Layers, Rocket } from "lucide-react";
 
 const experiences: Array<{
   id: number;
@@ -121,136 +122,154 @@ const education = [
   },
 ];
 
+const steps = [
+  {
+    num: "1",
+    title: "Architect clearly",
+    body: "Break complex requirements into clean data models, API contracts, and reusable UI primitives.",
+    icon: Compass,
+    color: "#4285F4",
+  },
+  {
+    num: "2",
+    title: "Build with craft",
+    body: "Deliver responsive web and cross-platform mobile interfaces with smooth state and accessibility.",
+    icon: Layers,
+    color: "#34A853",
+  },
+  {
+    num: "3",
+    title: "Ship & iterate",
+    body: "Deploy fast, measure real usage, and refine performance and UX with every release.",
+    icon: Rocket,
+    color: "#E8710A",
+  },
+];
+
 export default function About() {
   return (
-    <section
-      id="about"
-      className="py-24 sm:py-32 border-t border-border bg-background"
-    >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 space-y-24">
-        {/* Story */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
-              01 / About
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-foreground leading-[1.08]">
-              Background &amp; Story
+    <section id="about" className="py-20 sm:py-28 bg-background">
+      <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-20 sm:space-y-28">
+        {/* Tabletop-inspired 3-Step Card with Dashed Curved SVG Connector */}
+        <motion.div
+          initial={{ opacity: 0.4, filter: "blur(6px)", y: 20, scale: 0.98 }}
+          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="tabletop-card rounded-[2rem] sm:rounded-[2.75rem] p-8 sm:p-12 md:pb-24 relative overflow-hidden"
+        >
+          <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
+              How I bring ideas to life
             </h2>
-          </div>
-
-          <div className="lg:col-span-8 space-y-5 text-base sm:text-lg text-muted-foreground leading-relaxed font-light">
-            <p>
-              My journey into full-stack development began at{" "}
-              <span className="text-foreground font-normal">
-                1337 Coding School
-              </span>
-              , where I built a strong foundation in programming fundamentals.
-              This intensive education, combined with professional experience,
-              has given me a comprehensive understanding of both theoretical
-              concepts and real-world application.
-            </p>
-            <p>
-              I recently completed my role as a{" "}
-              <span className="text-foreground font-normal">
-                Full-Stack Developer
-              </span>{" "}
-              at{" "}
-              <span className="text-foreground font-normal">
-                Open Development and Education Ltd.
-              </span>{" "}
-              (May 2024 – Aug 2025), where I built and maintained robust web
-              applications using{" "}
-              <span className="text-foreground font-normal">Next.js</span> on
-              the frontend and{" "}
-              <span className="text-foreground font-normal">NestJS</span> for
-              backend services.
-            </p>
-            <p>
-              Across both internship and full-time roles, I&apos;ve focused on
-              shipping reliable, maintainable software with thoughtful
-              interfaces and clean architecture.
+            <p className="text-base sm:text-xl text-muted-foreground leading-relaxed text-balance">
+              From system architecture at 1337 Coding School to shipping
+              production web and mobile apps in three focused steps.
             </p>
           </div>
-        </div>
 
-        {/* 3-Step Approach (Tabletop-inspired) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {[
-            {
-              step: "1",
-              title: "Architect clearly",
-              body: "Break complex requirements into clean data models, API contracts, and reusable UI primitives.",
-            },
-            {
-              step: "2",
-              title: "Build with craft",
-              body: "Deliver responsive web and cross-platform mobile interfaces with smooth state and accessibility.",
-            },
-            {
-              step: "3",
-              title: "Ship & iterate",
-              body: "Deploy fast, measure real usage, and refine performance and UX with every release.",
-            },
-          ].map((item) => (
-            <div
-              key={item.step}
-              className="p-6 rounded-2xl border border-border bg-card space-y-3"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+            {steps.map((step) => (
+              <div key={step.num} className="text-center space-y-3 px-2">
+                <div
+                  className="font-heading text-4xl sm:text-5xl font-extrabold tracking-tight"
+                  style={{ color: step.color }}
+                >
+                  {step.num}
+                </div>
+                <h3 className="font-heading text-xl font-bold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {step.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Dashed Curved Connector Path + Circular Icon Badges (Desktop) */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute bottom-6 left-0 right-0 h-16 pointer-events-none"
+          >
+            <svg
+              viewBox="0 0 900 70"
+              fill="none"
+              className="w-full h-full"
+              preserveAspectRatio="none"
             >
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border bg-background font-mono text-xs text-accent-brand">
-                {item.step}
-              </span>
-              <h3 className="font-serif text-2xl text-foreground">
-                {item.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </div>
+              <path
+                d="M150 38 Q 300 6, 450 38 T 750 38"
+                stroke="#4285F4"
+                strokeOpacity="0.28"
+                strokeWidth="2.5"
+                strokeDasharray="6 7"
+                strokeLinecap="round"
+              />
+            </svg>
+            {steps.map((step, i) => {
+              const Icon = step.icon;
+              const leftPos = i === 0 ? "18%" : i === 1 ? "50%" : "82%";
+              return (
+                <div
+                  key={step.num}
+                  style={{ left: leftPos }}
+                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-card border border-foreground/12 shadow-sm flex items-center justify-center"
+                >
+                  <Icon className="w-4 h-4" style={{ color: step.color }} />
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
 
         {/* Experience */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-16 border-t border-border/70">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
+        <motion.div
+          initial={{ opacity: 0.4, filter: "blur(6px)", y: 20 }}
+          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-10"
+        >
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
               Experience
+            </h2>
+            <p className="text-base sm:text-xl text-muted-foreground leading-relaxed text-balance">
+              Teams and products I&apos;ve helped build across web and mobile.
             </p>
-            <h3 className="font-serif text-3xl sm:text-4xl tracking-[-0.02em] text-foreground">
-              Where I&apos;ve Worked
-            </h3>
           </div>
 
-          <div className="lg:col-span-8 divide-y divide-border">
+          <div className="space-y-5 max-w-4xl mx-auto">
             {experiences.map((exp) => (
               <article
                 key={exp.id}
-                className="py-8 first:pt-0 last:pb-0 space-y-5"
+                className="tabletop-card rounded-[1.75rem] p-6 sm:p-8 space-y-5 hover:-translate-y-0.5 transition-transform duration-200"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl border border-border bg-card flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
+                  <div className="w-12 h-12 rounded-2xl border border-foreground/10 bg-background flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
                     {exp.logo ? (
                       <Image
                         src={exp.logo}
                         alt={exp.logoAlt || exp.company}
                         width={36}
                         height={36}
-                        className="object-contain rounded"
+                        className="object-contain rounded-lg"
                       />
                     ) : (
-                      <span className="font-serif text-lg tracking-tight text-foreground">
+                      <span className="font-heading font-bold text-base text-foreground">
                         {exp.monogram || exp.company.slice(0, 2).toUpperCase()}
                       </span>
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-sans text-lg font-medium text-foreground">
+                    <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
                       {exp.url ? (
                         <a
                           href={exp.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 hover:text-accent-brand transition-colors duration-150"
+                          className="inline-flex items-center gap-1 hover:text-[#4285F4] transition-colors duration-150"
                         >
                           <span>{exp.company}</span>
                           <ArrowUpRight className="w-4 h-4 text-muted-foreground" />
@@ -258,15 +277,15 @@ export default function About() {
                       ) : (
                         exp.company
                       )}
-                    </h4>
-                    <div className="mt-2 space-y-2">
+                    </h3>
+                    <div className="mt-1.5 space-y-1.5">
                       {exp.positions.map((pos, idx) => (
                         <div
                           key={idx}
                           className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm"
                         >
                           <div className="flex items-center gap-2">
-                            <span className="text-foreground/90 font-medium">
+                            <span className="text-foreground font-medium">
                               {pos.title}
                             </span>
                             <span className="text-muted-foreground">·</span>
@@ -274,7 +293,7 @@ export default function About() {
                               {pos.type}
                             </span>
                           </div>
-                          <span className="font-mono text-xs text-muted-foreground">
+                          <span className="font-mono text-xs text-muted-foreground tabular-nums">
                             {pos.duration}
                           </span>
                         </div>
@@ -284,7 +303,7 @@ export default function About() {
                 </div>
 
                 {exp.highlights && exp.highlights.length > 0 ? (
-                  <ul className="space-y-2 text-sm sm:text-base text-muted-foreground leading-relaxed list-disc pl-5 marker:text-muted-foreground/60">
+                  <ul className="space-y-2 text-sm sm:text-base text-muted-foreground leading-relaxed list-disc pl-5 marker:text-[#4285F4]/70">
                     {exp.highlights.map((item, idx) => (
                       <li key={idx}>{item}</li>
                     ))}
@@ -299,7 +318,7 @@ export default function About() {
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-xs px-2.5 py-1 rounded-md border border-border bg-card text-muted-foreground"
+                      className="font-mono text-xs px-3 py-1 rounded-full bg-background border border-foreground/10 text-muted-foreground"
                     >
                       {tech}
                     </span>
@@ -308,65 +327,63 @@ export default function About() {
               </article>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Education */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-16 border-t border-border/70">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
-              Education
-            </p>
-            <h3 className="font-serif text-3xl sm:text-4xl tracking-[-0.02em] text-foreground">
-              Foundations
-            </h3>
-          </div>
-
-          <div className="lg:col-span-8">
-            {education.map((edu) => (
-              <article key={edu.id} className="space-y-5">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl border border-border bg-white flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
-                    <Image
-                      src={edu.logo}
-                      alt={edu.logoAlt}
-                      width={36}
-                      height={36}
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                      <h4 className="font-sans text-lg font-medium text-foreground">
-                        {edu.institution}
-                      </h4>
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {edu.startDate}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted-foreground mt-0.5">
-                      {edu.subtitle}
-                    </p>
-                  </div>
+        <motion.div
+          initial={{ opacity: 0.4, filter: "blur(6px)", y: 20 }}
+          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl mx-auto"
+        >
+          {education.map((edu) => (
+            <article
+              key={edu.id}
+              className="tabletop-card rounded-[1.75rem] p-6 sm:p-8 space-y-5"
+            >
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl border border-foreground/10 bg-white flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
+                  <Image
+                    src={edu.logo}
+                    alt={edu.logoAlt}
+                    width={36}
+                    height={36}
+                    className="object-contain"
+                  />
                 </div>
-
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {edu.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {edu.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-xs px-2.5 py-1 rounded-md border border-border bg-card text-muted-foreground"
-                    >
-                      {tech}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                    <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground">
+                      {edu.institution}
+                    </h3>
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                      {edu.startDate}
                     </span>
-                  ))}
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-0.5">
+                    {edu.subtitle}
+                  </p>
                 </div>
-              </article>
-            ))}
-          </div>
-        </div>
+              </div>
+
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                {edu.description}
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {edu.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono text-xs px-3 py-1 rounded-full bg-background border border-foreground/10 text-muted-foreground"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

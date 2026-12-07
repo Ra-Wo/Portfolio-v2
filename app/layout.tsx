@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
@@ -8,17 +8,16 @@ import { siteMetadata } from "@/lib/data";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-dm-sans",
   display: "swap",
   preload: true,
 });
 
-const instrumentSerif = Instrument_Serif({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -68,9 +67,9 @@ export default function RootLayout({
       <body
         className={cn(
           dmSans.variable,
-          instrumentSerif.variable,
+          plusJakartaSans.variable,
           jetbrainsMono.variable,
-          "antialiased min-h-screen bg-background text-foreground selection:bg-accent-brand/20 selection:text-foreground"
+          "antialiased min-h-screen bg-background text-foreground selection:bg-[#4285F4]/20 selection:text-foreground"
         )}
       >
         <ThemeProvider
