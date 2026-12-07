@@ -262,7 +262,7 @@ export default function About() {
             {/* Vertical dashed timeline rail (Desktop) */}
             <div
               aria-hidden="true"
-              className="hidden md:block absolute left-[10.5rem] top-6 bottom-6 w-px border-l-2 border-dashed border-foreground/12"
+              className="hidden md:block absolute left-[10.25rem] -translate-x-1/2 top-7 bottom-7 w-0 border-l-2 border-dashed border-foreground/12"
             />
 
             {experiences.map((exp, expIdx) => (
