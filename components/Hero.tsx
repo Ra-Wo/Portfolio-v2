@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import Image from "next/image";
@@ -36,6 +36,8 @@ const rotatingItems = [
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
+  const [wordWidth, setWordWidth] = useState<number | null>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -45,6 +47,17 @@ export default function Hero() {
   }, []);
 
   const active = rotatingItems[index];
+
+  useLayoutEffect(() => {
+    const updateWidth = () => {
+      if (measureRef.current) {
+        setWordWidth(Math.ceil(measureRef.current.getBoundingClientRect().width));
+      }
+    };
+    updateWidth();
+    window.addEventListener("resize", updateWidth);
+    return () => window.removeEventListener("resize", updateWidth);
+  }, [active.word]);
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
@@ -75,14 +88,30 @@ export default function Hero() {
           className="text-center max-w-4xl mx-auto space-y-8"
         >
           {/* Bold Rounded Geometric Headline with Tilted Squircle + Drawn SVG Underline */}
-          <h1 className="font-heading text-[2.35rem] sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] text-foreground text-balance">
+          <h1 className="font-heading text-[2.35rem] sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] text-foreground text-balance relative">
+            {/* Hidden offscreen measurer matching exact H1 typography */}
+            <span
+              ref={measureRef}
+              aria-hidden="true"
+              className="invisible pointer-events-none fixed -top-[9999px] left-0 whitespace-nowrap font-bold"
+            >
+              {active.word}
+            </span>
             A developer to{" "}
             <span
               className={`inline-flex items-center justify-center align-baseline relative mx-1 px-4 sm:px-5 py-0.5 sm:py-1 rounded-2xl -rotate-[1.5deg] transition-colors duration-350 ${active.bg}`}
             >
-              <span className="relative inline-block overflow-hidden h-[1.15em] rotate-[1.5deg]">
-                {/* Invisible spacer keeps width smooth */}
-                <span className="invisible font-bold">{active.word}</span>
+              <motion.span
+                animate={wordWidth !== null ? { width: wordWidth } : undefined}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="relative inline-block overflow-hidden h-[1.15em] rotate-[1.5deg]"
+                style={wordWidth === null ? { width: "auto" } : undefined}
+              >
+                {wordWidth === null && (
+                  <span className="invisible font-bold whitespace-nowrap">
+                    {active.word}
+                  </span>
+                )}
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={active.word}
@@ -90,15 +119,15 @@ export default function Hero() {
                     animate={{ y: "0%", opacity: 1 }}
                     exit={{ y: "-100%", opacity: 0 }}
                     transition={{
-                      duration: 0.38,
+                      duration: 0.35,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className={`absolute inset-0 flex items-center justify-center font-bold ${active.text}`}
+                    className={`absolute inset-0 flex items-center justify-center font-bold whitespace-nowrap ${active.text}`}
                   >
                     {active.word}
                   </motion.span>
                 </AnimatePresence>
-              </span>
+              </motion.span>
             </span>{" "}
             modern products{" "}
             <span className="relative inline-block">
