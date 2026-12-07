@@ -2,7 +2,48 @@
 
 import Image from "next/image";
 
-const experiences = [
+const experiences: Array<{
+  id: number;
+  company: string;
+  logo?: string;
+  logoAlt?: string;
+  monogram?: string;
+  location?: string;
+  positions: Array<{
+    title: string;
+    type: string;
+    duration: string;
+  }>;
+  description?: string;
+  highlights?: string[];
+  technologies: string[];
+}> = [
+  {
+    id: 0,
+    company: "DR Stone",
+    monogram: "DS",
+    location: "Casablanca, Morocco",
+    positions: [
+      {
+        title: "Full Stack Developer",
+        type: "Full-time",
+        duration: "Apr 2026 — Oct 2026 · Casablanca, Morocco",
+      },
+    ],
+    highlights: [
+      "Engineered cross-platform mobile interfaces in Expo / React Native and responsive web layouts using Next.js.",
+      "Built reusable, accessible UI component libraries ensuring visual and state consistency across iOS, Android, and web.",
+      "Integrated RESTful endpoints and optimized client-side state management for smooth rendering and data flow.",
+    ],
+    technologies: [
+      "Expo",
+      "React Native",
+      "Next.js",
+      "TypeScript",
+      "REST APIs",
+      "UI Architecture",
+    ],
+  },
   {
     id: 1,
     company: "Open Development and Education Ltd.",
@@ -148,13 +189,19 @@ export default function About() {
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl border border-border bg-card flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
-                    <Image
-                      src={exp.logo}
-                      alt={exp.logoAlt}
-                      width={36}
-                      height={36}
-                      className="object-contain rounded"
-                    />
+                    {exp.logo ? (
+                      <Image
+                        src={exp.logo}
+                        alt={exp.logoAlt || exp.company}
+                        width={36}
+                        height={36}
+                        className="object-contain rounded"
+                      />
+                    ) : (
+                      <span className="font-serif text-lg tracking-tight text-foreground">
+                        {exp.monogram || exp.company.slice(0, 2).toUpperCase()}
+                      </span>
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="font-sans text-lg font-medium text-foreground">
@@ -184,9 +231,17 @@ export default function About() {
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {exp.description}
-                </p>
+                {exp.highlights && exp.highlights.length > 0 ? (
+                  <ul className="space-y-2 text-sm sm:text-base text-muted-foreground leading-relaxed list-disc pl-5 marker:text-muted-foreground/60">
+                    {exp.highlights.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                ) : exp.description ? (
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    {exp.description}
+                  </p>
+                ) : null}
 
                 <div className="flex flex-wrap gap-2">
                   {exp.technologies.map((tech) => (
