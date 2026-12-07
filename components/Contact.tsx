@@ -2,10 +2,7 @@
 
 import { useState, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Card } from "@/components/ui/card";
+import { useTheme } from "next-themes";
 import { Send, CheckCircle, AlertCircle, Shield } from "lucide-react";
 import { contactDetails, socialLinks } from "@/lib/data";
 
@@ -22,6 +19,8 @@ interface FormStatus {
 }
 
 export default function Contact() {
+  const { resolvedTheme } = useTheme();
+
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -51,7 +50,6 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // First click - show reCAPTCHA
     if (!showCaptcha) {
       setShowCaptcha(true);
       setFormStatus({
@@ -61,7 +59,6 @@ export default function Contact() {
       return;
     }
 
-    // Second click - check captcha and submit
     if (!captchaToken) {
       setFormStatus({
         type: "error",
@@ -87,7 +84,6 @@ export default function Contact() {
       const result = await response.json();
 
       if (response.ok) {
-        // Reset form on success
         setFormData({
           name: "",
           email: "",
@@ -95,7 +91,6 @@ export default function Contact() {
           message: "",
         });
 
-        // Reset captcha state
         setShowCaptcha(false);
         setCaptchaToken(null);
         if (recaptchaRef.current) {
@@ -109,7 +104,6 @@ export default function Contact() {
             "Message sent successfully! I'll get back to you soon.",
         });
 
-        // Clear success message after 8 seconds
         setTimeout(() => {
           setFormStatus({ type: "idle", message: "" });
         }, 8000);
@@ -119,7 +113,6 @@ export default function Contact() {
           message: result.error || "Failed to send message. Please try again.",
         });
 
-        // Reset captcha on error
         setShowCaptcha(false);
         setCaptchaToken(null);
         if (recaptchaRef.current) {
@@ -134,7 +127,6 @@ export default function Contact() {
           "Failed to send message. Please check your connection and try again.",
       });
 
-      // Reset captcha on error
       setShowCaptcha(false);
       setCaptchaToken(null);
       if (recaptchaRef.current) {
@@ -156,161 +148,155 @@ export default function Contact() {
   const isFormValid =
     formData.name && formData.email && formData.subject && formData.message;
 
+  const inputClasses =
+    "w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-foreground transition-colors duration-150";
+
   return (
-    <section id="contact" className="relative py-20 lg:py-32">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
-        <div className="relative z-10">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-heading font-bold mb-6">
-              Get In{" "}
-              <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-violet-600 bg-clip-text text-transparent">
-                Touch
-              </span>
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Ready to bring your ideas to life? Let&apos;s collaborate and
-              create something amazing together.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Information */}
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-2xl font-heading font-semibold mb-6">
-                  Let&apos;s Connect
-                </h3>
-                <p className="text-muted-foreground mb-8">
-                  I&apos;m always interested in hearing about new opportunities
-                  and exciting projects. Whether you have a question or just
-                  want to say hi, feel free to reach out!
-                </p>
-              </div>
-
-              {/* Contact Details */}
-              <div className="space-y-4">
-                {contactDetails.map((item, index) => (
-                  <Card
-                    key={index}
-                    className="p-4 bg-background/50 backdrop-blur-sm border-white/10 hover:border-violet-400/30 transition-all duration-300 group"
-                  >
-                    <a
-                      href={item.href}
-                      className="flex items-center space-x-4 text-foreground/80 group-hover:text-violet-400 transition-colors duration-200"
-                    >
-                      <div className="p-2 rounded-lg bg-violet-500/10 group-hover:bg-violet-500/20 transition-colors duration-200">
-                        <item.icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">
-                          {item.label}
-                        </p>
-                        <p className="font-medium">{item.value}</p>
-                      </div>
-                    </a>
-                  </Card>
-                ))}
-              </div>
-
-              {/* Social Links */}
-              <div>
-                <h4 className="text-lg font-heading font-medium mb-4">
-                  Follow Me
-                </h4>
-                <div className="flex space-x-4">
-                  {socialLinks.map((social, index) => (
-                    <a
-                      key={index}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group p-3 rounded-xl bg-background/50 backdrop-blur-sm border border-white/10 hover:border-violet-400/30 hover:bg-violet-500/10 transition-all duration-300"
-                      title={`${social.label} - ${social.username}`}
-                    >
-                      <social.icon className="w-5 h-5 text-foreground/80 group-hover:text-violet-400 transition-colors duration-200" />
-                    </a>
-                  ))}
-                </div>
-              </div>
+    <section
+      id="contact"
+      className="py-24 sm:py-32 border-t border-border bg-background"
+    >
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Left Column — Editorial Intro & Contact Info */}
+          <div className="lg:col-span-5 space-y-10">
+            <div className="space-y-4">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                04 / Contact
+              </p>
+              <h2 className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-foreground leading-[1.08]">
+                Let&apos;s work{" "}
+                <span className="italic text-accent-brand">together.</span>
+              </h2>
+              <p className="text-base text-muted-foreground leading-relaxed font-light">
+                I&apos;m always open to discussing new opportunities, freelance
+                projects, or interesting engineering problems.
+              </p>
             </div>
 
-            {/* Contact Form */}
-            <Card className="p-8 bg-background/30 backdrop-blur-sm border-white/10">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Direct Contact Details */}
+            <div className="divide-y divide-border border-t border-b border-border">
+              {contactDetails.map((item, index) => (
+                <a
+                  key={index}
+                  href={item.href}
+                  className="py-4 flex items-center justify-between gap-4 group"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <item.icon className="w-4 h-4 text-muted-foreground group-hover:text-accent-brand transition-colors duration-150" />
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                        {item.label}
+                      </p>
+                      <p className="text-sm font-medium text-foreground group-hover:text-accent-brand transition-colors duration-150">
+                        {item.value}
+                      </p>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            {/* Social Links */}
+            <div className="space-y-3">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                Elsewhere
+              </p>
+              <div className="flex items-center gap-3">
+                {socialLinks.map((social, index) => (
+                  <a
+                    key={index}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors duration-150"
+                    title={`${social.label} - ${social.username}`}
+                    aria-label={social.label}
+                  >
+                    <social.icon className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column — Clean Editorial Form */}
+          <div className="lg:col-span-7">
+            <div className="p-6 sm:p-8 rounded-xl border border-border bg-card">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <label
                       htmlFor="name"
-                      className="text-sm font-medium text-foreground/80"
+                      className="block font-mono text-xs uppercase tracking-wider text-muted-foreground"
                     >
                       Name
                     </label>
-                    <Input
+                    <input
                       id="name"
                       name="name"
                       type="text"
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="Your name"
-                      className="bg-background/50 border-white/20 focus:border-violet-400 transition-colors duration-200"
+                      className={inputClasses}
                       required
                     />
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     <label
                       htmlFor="email"
-                      className="text-sm font-medium text-foreground/80"
+                      className="block font-mono text-xs uppercase tracking-wider text-muted-foreground"
                     >
                       Email
                     </label>
-                    <Input
+                    <input
                       id="email"
                       name="email"
                       type="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      placeholder="your.email@example.com"
-                      className="bg-background/50 border-white/20 focus:border-violet-400 transition-colors duration-200"
+                      placeholder="you@example.com"
+                      className={inputClasses}
                       required
                     />
                   </div>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="subject"
-                    className="text-sm font-medium text-foreground/80"
+                    className="block font-mono text-xs uppercase tracking-wider text-muted-foreground"
                   >
                     Subject
                   </label>
-                  <Input
+                  <input
                     id="subject"
                     name="subject"
                     type="text"
                     value={formData.subject}
                     onChange={handleInputChange}
                     placeholder="What's this about?"
-                    className="bg-background/50 border-white/20 focus:border-violet-400 transition-colors duration-200"
+                    className={inputClasses}
                     required
                   />
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="message"
-                    className="text-sm font-medium text-foreground/80"
+                    className="block font-mono text-xs uppercase tracking-wider text-muted-foreground"
                   >
                     Message
                   </label>
-                  <Textarea
+                  <textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
                     placeholder="Tell me about your project..."
                     rows={5}
-                    className="bg-background/50 border-white/20 focus:border-violet-400 transition-colors duration-200 resize-none"
+                    className={`${inputClasses} resize-none`}
                     required
                   />
                 </div>
@@ -318,73 +304,66 @@ export default function Contact() {
                 {/* Form Status Message */}
                 {formStatus.type !== "idle" && (
                   <div
-                    className={`flex items-center space-x-2 p-3 rounded-lg ${
+                    className={`flex items-center gap-2.5 p-3.5 rounded-lg border text-sm ${
                       formStatus.type === "success"
-                        ? "bg-green-500/10 text-green-400 border border-green-500/20"
+                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25"
                         : formStatus.type === "error"
-                          ? "bg-red-500/10 text-red-400 border border-red-500/20"
-                          : formStatus.type === "captcha"
-                            ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                            : "bg-violet-500/10 text-violet-400 border border-violet-500/20"
+                          ? "bg-destructive/10 text-destructive border-destructive/25"
+                          : "bg-muted text-foreground border-border"
                     }`}
                   >
                     {formStatus.type === "success" && (
-                      <CheckCircle className="w-4 h-4" />
+                      <CheckCircle className="w-4 h-4 flex-shrink-0" />
                     )}
                     {formStatus.type === "error" && (
-                      <AlertCircle className="w-4 h-4" />
+                      <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     )}
                     {formStatus.type === "captcha" && (
-                      <Shield className="w-4 h-4" />
+                      <Shield className="w-4 h-4 flex-shrink-0" />
                     )}
                     {formStatus.type === "loading" && (
-                      <div className="w-4 h-4 border-2 border-violet-400 border-t-transparent rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-foreground border-t-transparent rounded-full animate-spin flex-shrink-0" />
                     )}
-                    <span className="text-sm">{formStatus.message}</span>
+                    <span>{formStatus.message}</span>
                   </div>
                 )}
 
-                {/* reCAPTCHA Component */}
+                {/* reCAPTCHA */}
                 {showCaptcha && (
-                  <div className="flex justify-center my-6">
+                  <div className="flex justify-center py-2">
                     <ReCAPTCHA
                       ref={recaptchaRef}
                       sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
                       onChange={handleCaptchaChange}
-                      theme="dark"
+                      theme={resolvedTheme === "dark" ? "dark" : "light"}
                     />
                   </div>
                 )}
 
-                <Button
+                <button
+                  id="contact-submit-btn"
                   type="submit"
                   disabled={!isFormValid || formStatus.type === "loading"}
-                  className="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-medium py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity duration-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {formStatus.type === "loading" ? (
-                    <div className="flex items-center space-x-2">
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <>
+                      <div className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
                       <span>Sending...</span>
-                    </div>
+                    </>
                   ) : (
-                    <div className="flex items-center space-x-2">
+                    <>
                       <Send className="w-4 h-4" />
                       <span>
                         {showCaptcha ? "Verify & Send Message" : "Send Message"}
                       </span>
-                    </div>
+                    </>
                   )}
-                </Button>
+                </button>
               </form>
-            </Card>
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* Background Decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-violet-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
       </div>
     </section>
   );

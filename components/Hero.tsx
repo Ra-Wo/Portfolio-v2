@@ -1,20 +1,8 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-
-import { Spotlight } from "@/components/ui/spotlight";
-import { ArrowRight, Code2, Download } from "lucide-react";
-import dynamic from "next/dynamic";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import Image from "next/image";
 import { socialLinks, contactInfo, heroData } from "@/lib/data";
-
-// Dynamically import HeroBg with no SSR to prevent hydration mismatch
-const HeroBg = dynamic(() => import("@/components/ui/hero-bg"), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-full bg-gradient-to-br from-purple-900/20 via-zinc-900 to-blue-900/20" />
-  ),
-});
 
 export default function Hero() {
   const scrollToSection = (href: string) => {
@@ -38,97 +26,51 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden bg-black"
+      className="pt-32 pb-24 sm:pt-40 sm:pb-32 bg-background"
     >
-      {/* WebGL Background */}
-      <div className="absolute inset-0 w-full h-full z-0">
-        <HeroBg
-          hueShift={330}
-          noiseIntensity={0}
-          scanlineIntensity={0.1}
-          speed={0.4}
-          scanlineFrequency={8}
-          warpAmount={1}
-          resolutionScale={1}
-        />
-      </div>
-      {/* Dark overlay for better text readability */}
-      <div className="absolute inset-0 bg-black/40 z-10"></div>
-      <Spotlight
-        className="-top-40 -right-10 md:-right-32 md:-top-20 h-screen z-20"
-        fill="blue"
-      />
-      <Spotlight
-        className="top-10 left-full h-[80vh] w-[50vw] z-20"
-        fill="purple"
-      />
-      <Spotlight
-        className="top-28 left-80 h-[80vh] w-[50vw] z-20"
-        fill="blue"
-      />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-30">
-        <div className="flex flex-col items-center justify-center gap-8 min-h-[80vh]">
-          {/* Avatar at the top */}
-          <div className="flex items-center justify-center">
-            <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full overflow-hidden bg-white p-1 shadow-xl">
-              <Image
-                src={heroData.avatar}
-                alt={heroData.name}
-                width={192}
-                height={192}
-                className="object-cover w-full h-full rounded-full"
-                priority
-              />
-            </div>
-          </div>
-
-          {/* Content - Centered */}
-          <div className="text-center space-y-6 flex flex-col items-center justify-center max-w-4xl">
-            {/* Main Headline with Typography */}
-            <div className="space-y-3">
-              <div className="text-base sm:text-lg text-zinc-400 font-light tracking-wide">
-                {heroData.greeting}
-              </div>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-white via-purple-200 to-violet-400 bg-clip-text text-transparent drop-shadow-2xl">
-                {heroData.name}
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Editorial Copy */}
+          <div className="lg:col-span-8 space-y-8">
+            <div className="space-y-4">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                {heroData.role}
+              </p>
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-[-0.025em] text-foreground">
+                {heroData.greeting}{" "}
+                <span className="italic text-accent-brand">{heroData.name}</span>
               </h1>
             </div>
 
-            {/* Role with Styling */}
-            <div className="flex items-center justify-center gap-3 text-xl sm:text-2xl lg:text-3xl text-zinc-300 font-light">
-              <Code2 className="w-6 h-6 sm:w-7 sm:h-7 text-purple-400" />
-              <span>{heroData.role}</span>
-            </div>
-
-            {/* Description */}
-            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-              {heroData.tagline}
-              <br className="hidden sm:block" />
-              {heroData.description}
+            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl font-light">
+              {heroData.tagline} {heroData.description}
             </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Button
-                size="lg"
+            {/* Primary & Secondary Actions */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                id="hero-contact-btn"
+                type="button"
                 onClick={() => scrollToSection(heroData.buttons.contact.href)}
-                className="group relative px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg text-white font-medium hover:bg-white/10 hover:border-white/20 transition-all duration-200"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity duration-200 cursor-pointer"
               >
-                {heroData.buttons.contact.text}
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
-              </Button>
-              <Button
-                size="lg"
+                <span>{heroData.buttons.contact.text}</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
+              </button>
+
+              <button
+                id="hero-resume-btn"
+                type="button"
                 onClick={downloadResume}
-                className="group relative px-8 py-6 bg-white text-black font-medium rounded-lg hover:bg-zinc-100 transition-all duration-200"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-border bg-card text-foreground text-sm font-medium hover:border-foreground/40 transition-colors duration-200 cursor-pointer"
               >
-                <Download className="w-5 h-5 mr-2 group-hover:translate-y-1 transition-transform duration-200" />
-                {heroData.buttons.resume.text}
-              </Button>
+                <Download className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors duration-200" />
+                <span>{heroData.buttons.resume.text}</span>
+              </button>
             </div>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-4 pt-4">
+            {/* Understated Social Row */}
+            <div className="flex items-center gap-6 pt-4 border-t border-border/70 max-w-md">
               {socialLinks.slice(0, 2).map((social) => {
                 const IconComponent = social.icon;
                 return (
@@ -137,40 +79,40 @@ export default function Hero() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group p-3 bg-zinc-800/30 rounded-lg border border-zinc-700/50 transition-all duration-300 backdrop-blur-sm hover:scale-110 ${
-                      social.label === "GitHub"
-                        ? "hover:border-purple-500/50 hover:bg-purple-500/5"
-                        : "hover:border-blue-500/50 hover:bg-blue-500/5"
-                    }`}
+                    className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200"
                   >
-                    <IconComponent
-                      className={`w-5 h-5 text-zinc-400 transition-colors ${
-                        social.label === "GitHub"
-                          ? "group-hover:text-purple-400"
-                          : "group-hover:text-blue-400"
-                      }`}
-                    />
+                    <IconComponent className="w-4 h-4" />
+                    <span>{social.label}</span>
                   </a>
                 );
               })}
               <a
                 href={contactInfo.emailHref}
-                className="group p-3 bg-zinc-800/30 rounded-lg border border-zinc-700/50 hover:border-purple-500/50 transition-all duration-300 hover:bg-purple-500/5 backdrop-blur-sm hover:scale-110"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
-                <svg
-                  className="w-5 h-5 text-zinc-400 group-hover:text-purple-400 transition-colors"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 8l7.89 7.89a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
+                <Mail className="w-4 h-4" />
+                <span>Email</span>
               </a>
+            </div>
+          </div>
+
+          {/* Editorial Portrait */}
+          <div className="lg:col-span-4 flex justify-start lg:justify-end">
+            <div className="relative">
+              <div className="w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-2xl overflow-hidden border border-border bg-card p-1.5 shadow-sm">
+                <div className="relative w-full h-full rounded-xl overflow-hidden">
+                  <Image
+                    src={heroData.avatar}
+                    alt={heroData.name}
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+              </div>
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground text-left lg:text-right">
+                Based in Morocco
+              </p>
             </div>
           </div>
         </div>

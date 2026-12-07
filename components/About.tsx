@@ -1,37 +1,23 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-
-import { Spotlight } from "@/components/ui/spotlight";
-import { cn } from "@/lib/utils";
-import { Calendar } from "lucide-react";
 import Image from "next/image";
 
-// Experience data
 const experiences = [
   {
     id: 1,
     company: "Open Development and Education Ltd.",
     logo: "/opendeved_icon.png",
     logoAlt: "Open Development and Education Ltd.",
-    gradientFrom: "from-orange-500/20",
-    gradientTo: "to-orange-600/20",
-    borderColor: "border-orange-500/30",
-    cardGradient: "from-violet-500/5 via-purple-500/5 to-violet-500/5",
-    cardBorder: "border-violet-500/20",
     positions: [
       {
         title: "Full-stack Developer",
         type: "Full-time",
-        duration: "May 2024 - Aug 2025 • 1 yr 4 mos",
-        badgeStyle: "bg-violet-500/10 text-violet-300 border-violet-500/20",
+        duration: "May 2024 — Aug 2025 · 1 yr 4 mos",
       },
       {
         title: "Full-stack Developer",
         type: "Internship",
-        duration: "Nov 2023 - Apr 2024 • 6 mos",
-        badgeStyle: "bg-blue-500/10 text-blue-300 border-blue-500/20",
+        duration: "Nov 2023 — Apr 2024 · 6 mos",
       },
     ],
     description:
@@ -50,18 +36,11 @@ const experiences = [
     company: "A-DigitArt",
     logo: "/a_digitart_logo.jpeg",
     logoAlt: "A-DigitArt",
-    gradientFrom: "from-pink-500/20",
-    gradientTo: "to-pink-600/20",
-    borderColor: "border-pink-500/30",
-    cardGradient: "from-zinc-500/5 via-zinc-600/5 to-zinc-500/5",
-    cardBorder: "border-zinc-500/20",
-    logoClassName: "rounded-lg",
     positions: [
       {
         title: "Full-stack Developer",
         type: "Full-time",
-        duration: "Apr 2023 - Jun 2023 • 3 mos",
-        badgeStyle: "bg-violet-500/10 text-violet-300 border-violet-500/20",
+        duration: "Apr 2023 — Jun 2023 · 3 mos",
       },
     ],
     description:
@@ -77,21 +56,14 @@ const experiences = [
   },
 ];
 
-// Education data
 const education = [
   {
     id: 1,
     institution: "1337 Coding School",
     logo: "/1337_icon.png",
     logoAlt: "1337 Coding School",
-    gradientFrom: "from-blue-500/20",
-    gradientTo: "to-purple-600/20",
-    borderColor: "border-blue-500/30",
-    cardGradient: "from-blue-500/5 via-purple-500/5 to-blue-500/5",
-    cardBorder: "border-blue-500/20",
-    hasWhiteBackground: true,
-    startDate: "Nov 2021",
-    skillsBadge: "React.js, Redux.js and +8 skills",
+    startDate: "Nov 2021 — Present",
+    subtitle: "42 Network · Peer-to-Peer Computer Science",
     description:
       "Intensive computer science education focused on programming fundamentals, algorithms, and modern web development technologies. Part of the prestigious 42 Network, known for its peer-to-peer learning methodology and rigorous curriculum.",
     technologies: [
@@ -106,297 +78,185 @@ const education = [
 
 export default function About() {
   return (
-    <section id="about" className="relative py-20 bg-black overflow-hidden">
-      <Spotlight
-        className="-top-40 -left-10 md:-left-32 md:-top-20 h-screen z-10"
-        fill="purple"
-      />
-      <Spotlight
-        className="top-10 right-full h-[80vh] w-[50vw] z-10"
-        fill="blue"
-      />
-
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 relative z-20">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <Badge
-            variant="outline"
-            className="mb-4 bg-violet-500/10 border-violet-500/20 text-violet-300"
-          >
-            About Me
-          </Badge>
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 font-heading tracking-tight leading-tight bg-gradient-to-r from-violet-600 via-purple-300 to-violet-600 bg-clip-text text-transparent">
-            Hey there, I&apos;m Rachid Oudouch
-          </h2>
-          <p className="text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-12">
-            Full-stack developer specializing in modern web technologies and
-            scalable solutions.
-          </p>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          {/* Story Section */}
-          <div className="mt-20">
-            <div className="text-center mb-12">
-              <div className="section-decoration mb-4">
-                <h3 className="text-3xl font-bold text-foreground font-heading tracking-tight">
-                  My Story
-                </h3>
-              </div>
-              <p className="text-zinc-400 max-w-2xl mx-auto">
-                My journey into the world of web development
-              </p>
-            </div>
-
-            <div className="space-y-4 text-zinc-300 leading-relaxed max-w-4xl mx-auto">
-              <p>
-                My journey into full-stack development began at
-                <span className="text-violet-400 font-semibold">
-                  {" "}
-                  1337 Coding School
-                </span>
-                , where I&apos;ve been developing a strong foundation in
-                programming fundamentals. This intensive education, combined
-                with professional experience, has given me a comprehensive
-                understanding of both theoretical concepts and real-world
-                application.
-              </p>
-              <p>
-                Recently completed my role as a
-                <span className="text-violet-400 font-semibold">
-                  {" "}
-                  Full-Stack Developer
-                </span>{" "}
-                at
-                <span className="text-violet-400 font-semibold">
-                  {" "}
-                  Open Development and Education Ltd.
-                </span>{" "}
-                (May 2024 - July 2025), where I gained valuable experience
-                building robust web applications. I worked extensively with
-                <span className="text-violet-400 font-semibold">
-                  {" "}
-                  Next.js
-                </span>{" "}
-                for frontend development and
-                <span className="text-violet-400 font-semibold">
-                  {" "}
-                  NestJS
-                </span>{" "}
-                for backend services, delivering complete full-stack solutions.
-              </p>
-              <p>
-                My professional journey includes internship and full-time
-                experience at Open Development and Education Ltd, where
-                I&apos;ve consistently delivered high-quality solutions and
-                contributed to meaningful projects, developing expertise in
-                modern full-stack development practices.
-              </p>
-            </div>
+    <section
+      id="about"
+      className="py-24 sm:py-32 border-t border-border bg-background"
+    >
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 space-y-24">
+        {/* Story */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
+              01 / About
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-foreground leading-[1.08]">
+              Background &amp; Story
+            </h2>
           </div>
-        </div>
 
-        {/* Experience Section */}
-        <div className="mt-20">
-          <div className="text-center mb-12">
-            <div className="section-decoration mb-4">
-              <h3 className="text-3xl font-bold text-foreground font-heading tracking-tight">
-                Experience
-              </h3>
-            </div>
-            <p className="text-zinc-400 max-w-2xl mx-auto">
-              Building digital solutions and growing as a developer
+          <div className="lg:col-span-8 space-y-5 text-base sm:text-lg text-muted-foreground leading-relaxed font-light">
+            <p>
+              My journey into full-stack development began at{" "}
+              <span className="text-foreground font-normal">
+                1337 Coding School
+              </span>
+              , where I built a strong foundation in programming fundamentals.
+              This intensive education, combined with professional experience,
+              has given me a comprehensive understanding of both theoretical
+              concepts and real-world application.
+            </p>
+            <p>
+              I recently completed my role as a{" "}
+              <span className="text-foreground font-normal">
+                Full-Stack Developer
+              </span>{" "}
+              at{" "}
+              <span className="text-foreground font-normal">
+                Open Development and Education Ltd.
+              </span>{" "}
+              (May 2024 – Aug 2025), where I built and maintained robust web
+              applications using{" "}
+              <span className="text-foreground font-normal">Next.js</span> on
+              the frontend and{" "}
+              <span className="text-foreground font-normal">NestJS</span> for
+              backend services.
+            </p>
+            <p>
+              Across both internship and full-time roles, I&apos;ve focused on
+              shipping reliable, maintainable software with thoughtful
+              interfaces and clean architecture.
             </p>
           </div>
+        </div>
 
-          <div className="space-y-8 max-w-4xl mx-auto">
+        {/* Experience */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-16 border-t border-border/70">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
+              Experience
+            </p>
+            <h3 className="font-serif text-3xl sm:text-4xl tracking-[-0.02em] text-foreground">
+              Where I&apos;ve Worked
+            </h3>
+          </div>
+
+          <div className="lg:col-span-8 divide-y divide-border">
             {experiences.map((exp) => (
-              <Card
+              <article
                 key={exp.id}
-                className={cn(
-                  "p-6 bg-gradient-to-br",
-                  exp.cardGradient,
-                  exp.cardBorder
-                )}
+                className="py-8 first:pt-0 last:pb-0 space-y-5"
               >
                 <div className="flex items-start gap-4">
-                  <div
-                    className={cn(
-                      `flex-shrink-0 w-16 h-16 bg-gradient-to-br rounded-xl border flex items-center justify-center overflow-hidden`,
-                      exp.gradientFrom,
-                      exp.gradientTo,
-                      exp.borderColor
-                    )}
-                  >
+                  <div className="w-12 h-12 rounded-xl border border-border bg-card flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
                     <Image
                       src={exp.logo}
                       alt={exp.logoAlt}
-                      width={40}
-                      height={40}
-                      className={cn(
-                        `object-contain ${exp.logoClassName || ""}`
-                      )}
+                      width={36}
+                      height={36}
+                      className="object-contain rounded"
                     />
                   </div>
-                  <div className="flex-1">
-                    <h4 className="text-xl font-semibold text-foreground mb-1">
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-sans text-lg font-medium text-foreground">
                       {exp.company}
                     </h4>
-
-                    {exp.positions.length > 1 ? (
-                      <div className="space-y-3">
-                        {exp.positions.map((position, index) => (
-                          <div
-                            key={index}
-                            className={
-                              index > 0 ? "pl-4 border-l-2 border-zinc-700" : ""
-                            }
-                          >
-                            <div className="flex flex-wrap items-center gap-2 mb-2">
-                              <Badge className={position.badgeStyle}>
-                                {position.title}
-                              </Badge>
-                              <Badge
-                                variant="outline"
-                                className="border-zinc-600 text-zinc-400"
-                              >
-                                {position.type}
-                              </Badge>
-                            </div>
-                            <div className="flex items-center gap-2 text-sm text-zinc-400 mb-2">
-                              <Calendar className="w-4 h-4" />
-                              <span>{position.duration}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 mb-2">
-                          <Badge className={exp.positions[0].badgeStyle}>
-                            {exp.positions[0].title}
-                          </Badge>
-                          <Badge
-                            variant="outline"
-                            className="border-zinc-600 text-zinc-400"
-                          >
-                            {exp.positions[0].type}
-                          </Badge>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm text-zinc-400 mb-3">
-                          <Calendar className="w-4 h-4" />
-                          <span>{exp.positions[0].duration}</span>
-                        </div>
-                      </div>
-                    )}
-
-                    <p className="text-zinc-300 leading-relaxed mb-4">
-                      {exp.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      {exp.technologies.map((tech, techIndex) => (
-                        <Badge
-                          key={techIndex}
-                          variant="secondary"
-                          className="bg-zinc-800/50 text-zinc-300"
+                    <div className="mt-2 space-y-2">
+                      {exp.positions.map((pos, idx) => (
+                        <div
+                          key={idx}
+                          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm"
                         >
-                          {tech}
-                        </Badge>
+                          <div className="flex items-center gap-2">
+                            <span className="text-foreground/90 font-medium">
+                              {pos.title}
+                            </span>
+                            <span className="text-muted-foreground">·</span>
+                            <span className="text-muted-foreground">
+                              {pos.type}
+                            </span>
+                          </div>
+                          <span className="font-mono text-xs text-muted-foreground">
+                            {pos.duration}
+                          </span>
+                        </div>
                       ))}
                     </div>
                   </div>
                 </div>
-              </Card>
+
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {exp.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {exp.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-xs px-2.5 py-1 rounded-md border border-border bg-card text-muted-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
             ))}
           </div>
         </div>
 
-        {/* Education Section */}
-        <div className="mt-20">
-          <div className="text-center mb-12">
-            <div className="section-decoration mb-4">
-              <h3 className="text-3xl font-bold text-foreground font-heading tracking-tight">
-                Education
-              </h3>
-            </div>
-            <p className="text-zinc-400 max-w-2xl mx-auto">
-              Building foundations in code and creative problem solving
+        {/* Education */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-16 border-t border-border/70">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
+              Education
             </p>
+            <h3 className="font-serif text-3xl sm:text-4xl tracking-[-0.02em] text-foreground">
+              Foundations
+            </h3>
           </div>
 
-          <div className="max-w-4xl mx-auto">
+          <div className="lg:col-span-8">
             {education.map((edu) => (
-              <Card
-                key={edu.id}
-                className={cn(
-                  `p-6 bg-gradient-to-br`,
-                  edu.cardGradient,
-                  edu.cardBorder
-                )}
-              >
+              <article key={edu.id} className="space-y-5">
                 <div className="flex items-start gap-4">
-                  <div
-                    className={cn(
-                      `flex-shrink-0 w-16 h-16 bg-gradient-to-br rounded-xl border flex items-center justify-center overflow-hidden`,
-                      edu.borderColor,
-                      edu.gradientFrom,
-                      edu.gradientTo
-                    )}
-                  >
-                    {edu.hasWhiteBackground ? (
-                      <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center p-1">
-                        <Image
-                          src={edu.logo}
-                          alt={edu.logoAlt}
-                          width={36}
-                          height={36}
-                          className="object-contain"
-                        />
-                      </div>
-                    ) : (
-                      <Image
-                        src={edu.logo}
-                        alt={edu.logoAlt}
-                        width={40}
-                        height={40}
-                        className="object-contain"
-                      />
-                    )}
+                  <div className="w-12 h-12 rounded-xl border border-border bg-white flex items-center justify-center overflow-hidden flex-shrink-0 p-1.5">
+                    <Image
+                      src={edu.logo}
+                      alt={edu.logoAlt}
+                      width={36}
+                      height={36}
+                      className="object-contain"
+                    />
                   </div>
-                  <div className="flex-1">
-                    <h4 className="text-xl font-semibold text-foreground mb-1">
-                      {edu.institution}
-                    </h4>
-                    <div className="flex items-center gap-2 text-sm text-zinc-400 mb-3">
-                      <Calendar className="w-4 h-4" />
-                      <span>{edu.startDate}</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <h4 className="font-sans text-lg font-medium text-foreground">
+                        {edu.institution}
+                      </h4>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {edu.startDate}
+                      </span>
                     </div>
-
-                    <div className="mb-4">
-                      <Badge className="bg-blue-500/10 text-blue-300 border-blue-500/20 mb-3">
-                        {edu.skillsBadge}
-                      </Badge>
-                    </div>
-
-                    <p className="text-zinc-300 leading-relaxed mb-4">
-                      {edu.description}
+                    <p className="text-sm text-muted-foreground mt-0.5">
+                      {edu.subtitle}
                     </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      {edu.technologies.map((tech, techIndex) => (
-                        <Badge
-                          key={techIndex}
-                          variant="secondary"
-                          className="bg-zinc-800/50 text-zinc-300"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
                   </div>
                 </div>
-              </Card>
+
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {edu.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {edu.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-xs px-2.5 py-1 rounded-md border border-border bg-card text-muted-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
             ))}
           </div>
         </div>

@@ -1,221 +1,148 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { Spotlight } from "@/components/ui/spotlight";
-import {
-  Code2,
-  Globe,
-  Layers,
-  Server,
-  Smartphone,
-  Zap,
-  Rocket,
-  Terminal,
-  Braces,
-  FileCode,
-  Atom,
-  Monitor,
-  Palette,
-  Database,
-  GitBranch,
-  Package,
-  Settings,
-  Workflow,
-  Cloud,
-  Gamepad2,
-  Box,
-  Store,
-  Archive,
-} from "lucide-react";
+const skillCategories = [
+  {
+    index: "01",
+    title: "Programming Languages",
+    description: "Core languages for system and web development",
+    skills: ["C", "C++", "JavaScript", "TypeScript", "Kotlin"],
+  },
+  {
+    index: "02",
+    title: "Frontend Development",
+    description: "Modern web and mobile interfaces",
+    skills: [
+      "React",
+      "Next.js",
+      "React Native",
+      "Redux",
+      "Zustand",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    index: "03",
+    title: "Backend & Databases",
+    description: "Server-side architecture and data management",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "MongoDB",
+      "PostgreSQL",
+      "SQL",
+      "REST APIs",
+    ],
+  },
+  {
+    index: "04",
+    title: "Tools & Workflows",
+    description: "Development tooling, design, and deployment",
+    skills: [
+      "Git",
+      "Docker",
+      "Zod",
+      "VS Code",
+      "Figma",
+      "Unity Engine",
+      "Blender",
+      "Vercel",
+    ],
+  },
+];
+
+const exploring = [
+  "Unity",
+  "System Design",
+  "WebGL",
+  "AI/ML Integration",
+  "GraphQL",
+];
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      icon: <Code2 className="w-6 h-6" />,
-      title: "Programming Languages",
-      description: "Core languages for system and web development",
-      skills: [
-        { name: "C", icon: <Terminal className="w-4 h-4" /> },
-        { name: "C++", icon: <Terminal className="w-4 h-4" /> },
-        { name: "JavaScript", icon: <Braces className="w-4 h-4" /> },
-        { name: "TypeScript", icon: <FileCode className="w-4 h-4" /> },
-        { name: "Kotlin", icon: <Code2 className="w-4 h-4" /> },
-      ],
-    },
-    {
-      icon: <Globe className="w-6 h-6" />,
-      title: "Frontend Development",
-      description: "Modern web and mobile technologies",
-      skills: [
-        { name: "React", icon: <Atom className="w-4 h-4" /> },
-        { name: "Next.js", icon: <Rocket className="w-4 h-4" /> },
-        { name: "React Native", icon: <Smartphone className="w-4 h-4" /> },
-        { name: "Redux", icon: <Store className="w-4 h-4" /> },
-        { name: "Zustand", icon: <Archive className="w-4 h-4" /> },
-        { name: "HTML5", icon: <Globe className="w-4 h-4" /> },
-        { name: "CSS3", icon: <Palette className="w-4 h-4" /> },
-        { name: "Tailwind CSS", icon: <Palette className="w-4 h-4" /> },
-      ],
-    },
-    {
-      icon: <Server className="w-6 h-6" />,
-      title: "Backend & Database",
-      description: "Server-side technologies and data management",
-      skills: [
-        { name: "Node.js", icon: <Server className="w-4 h-4" /> },
-        { name: "Express.js", icon: <Zap className="w-4 h-4" /> },
-        { name: "NestJS", icon: <Layers className="w-4 h-4" /> },
-        { name: "MongoDB", icon: <Database className="w-4 h-4" /> },
-        { name: "PostgreSQL", icon: <Database className="w-4 h-4" /> },
-        { name: "SQL", icon: <Database className="w-4 h-4" /> },
-        { name: "REST APIs", icon: <Workflow className="w-4 h-4" /> },
-      ],
-    },
-    {
-      icon: <Zap className="w-6 h-6" />,
-      title: "Tools & Technologies",
-      description: "Development tools and modern workflows",
-      skills: [
-        { name: "Git", icon: <GitBranch className="w-4 h-4" /> },
-        { name: "Docker", icon: <Package className="w-4 h-4" /> },
-        { name: "Zod", icon: <Settings className="w-4 h-4" /> },
-        { name: "VS Code", icon: <Monitor className="w-4 h-4" /> },
-        { name: "Figma", icon: <Palette className="w-4 h-4" /> },
-        { name: "Unity Engine", icon: <Gamepad2 className="w-4 h-4" /> },
-        { name: "Blender", icon: <Box className="w-4 h-4" /> },
-        { name: "Vercel", icon: <Cloud className="w-4 h-4" /> },
-      ],
-    },
-  ];
-
   return (
-    <section id="skills" className="relative py-20 bg-black overflow-hidden">
-      <Spotlight
-        className="-top-40 -right-10 md:-right-32 md:-top-20 h-screen z-10"
-        fill="blue"
-      />
-      <Spotlight
-        className="top-10 left-full h-[80vh] w-[50vw] z-10"
-        fill="purple"
-      />
-
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 relative z-20">
+    <section
+      id="skills"
+      className="py-24 sm:py-32 border-t border-border bg-background"
+    >
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <Badge
-            variant="outline"
-            className="mb-4 bg-violet-500/10 border-violet-500/20 text-violet-300"
-          >
-            Skills & Technologies
-          </Badge>
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 font-heading tracking-tight leading-tight bg-gradient-to-r from-violet-600 via-purple-300 to-violet-600 bg-clip-text text-transparent">
-            My Technical Arsenal
-          </h2>
-          <p className="text-lg text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-12">
-            Armed with a versatile toolkit of skills, I thrive in creating
-            robust solutions from system-level programming to modern web
-            applications.
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-16">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
+              02 / Skills
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-foreground leading-[1.08]">
+              Technical Toolkit
+            </h2>
+          </div>
+          <div className="lg:col-span-8 flex items-end">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-light max-w-2xl">
+              A versatile set of languages, frameworks, and tools spanning
+              system-level programming to full-stack web applications.
+            </p>
+          </div>
         </div>
 
-        {/* Skills Categories */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {skillCategories.map((category, categoryIndex) => (
-            <Card
-              className="p-6 bg-card/30 border-violet-500/20 hover:bg-card/40 transition-colors duration-200"
-              key={categoryIndex}
+        {/* 2x2 Editorial Matrix */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-border">
+          {skillCategories.map((category) => (
+            <div
+              key={category.index}
+              className="p-8 border-r border-b border-border bg-card/40 hover:bg-card transition-colors duration-200 space-y-6"
             >
-              <div className="space-y-6">
-                {/* Category Header */}
-                <div className="flex gap-3 sm:flex-row flex-col">
-                  <div className="w-12 h-12 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
-                    {category.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground font-heading tracking-tight">
-                      {category.title}
-                    </h3>
-                    <p className="text-sm text-zinc-300">
-                      {category.description}
-                    </p>
-                  </div>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-sans text-lg font-medium text-foreground">
+                    {category.title}
+                  </h3>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {category.index}
+                  </span>
                 </div>
-
-                {/* Skills List */}
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div
-                      key={skillIndex}
-                      className="group relative overflow-hidden rounded-lg bg-violet-500/5 border border-violet-500/10 px-3 py-2 hover:bg-violet-500/10 hover:border-violet-500/20 transition-all duration-300 cursor-default"
-                    >
-                      <div className="flex items-center gap-2">
-                        <div className="text-violet-400 group-hover:text-violet-300 group-hover:scale-110 transition-all duration-300">
-                          {skill.icon}
-                        </div>
-                        <span className="text-foreground font-medium group-hover:text-violet-300 transition-colors duration-300 text-sm">
-                          {skill.name}
-                        </span>
-                      </div>
-                      {/* Subtle glow effect on hover */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-violet-600/0 via-violet-600/5 to-purple-600/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg"></div>
-                    </div>
-                  ))}
-                </div>
+                <p className="text-sm text-muted-foreground">
+                  {category.description}
+                </p>
               </div>
-            </Card>
+
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="font-mono text-xs px-3 py-1.5 rounded-md border border-border bg-background text-foreground/90 hover:border-foreground/40 transition-colors duration-150"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
 
-        {/* Currently Learning */}
-        <Card className="mt-8 p-6 bg-gradient-to-br from-violet-500/5 via-purple-500/5 to-violet-500/5 border-violet-500/20">
-          <div className="text-center space-y-4">
-            <div className="flex items-center justify-center gap-2 sm:flex-row flex-col">
-              <Zap className="w-8 h-8 text-violet-400" />
-              <div className="h-2 lg:hidden block" />
-              <h3 className="text-xl font-bold text-foreground font-heading tracking-tight">
-                Currently Learning & Exploring
-              </h3>
-            </div>
-            <p className="text-zinc-300 leading-relaxed max-w-3xl mx-auto">
-              Always pushing boundaries and staying ahead of the curve.
-              Currently diving deeper into advanced programming concepts while
-              exploring modern web technologies and AI integration.
+        {/* Currently Exploring Strip */}
+        <div className="mt-10 p-6 sm:p-8 rounded-xl border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-1">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-brand">
+              Currently Exploring
             </p>
-            <div className="flex flex-wrap justify-center gap-2 pt-2">
-              <Badge
-                variant="secondary"
-                className="bg-violet-500/10 text-violet-300 border-violet-500/20"
-              >
-                Unity
-              </Badge>
-              <Badge
-                variant="secondary"
-                className="bg-violet-500/10 text-violet-300 border-violet-500/20"
-              >
-                System Design
-              </Badge>
-              <Badge
-                variant="secondary"
-                className="bg-violet-500/10 text-violet-300 border-violet-500/20"
-              >
-                WebGL
-              </Badge>
-              <Badge
-                variant="secondary"
-                className="bg-violet-500/10 text-violet-300 border-violet-500/20"
-              >
-                AI/ML Integration
-              </Badge>
-              <Badge
-                variant="secondary"
-                className="bg-violet-500/10 text-violet-300 border-violet-500/20"
-              >
-                GraphQL
-              </Badge>
-            </div>
+            <p className="text-sm text-muted-foreground max-w-lg">
+              Continuously deepening my understanding of distributed systems,
+              interactive graphics, and modern AI workflows.
+            </p>
           </div>
-        </Card>
+          <div className="flex flex-wrap gap-2">
+            {exploring.map((item) => (
+              <span
+                key={item}
+                className="font-mono text-xs px-3 py-1.5 rounded-full border border-border bg-background text-foreground/85"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
