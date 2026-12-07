@@ -1,7 +1,6 @@
 "use client";
 
-import { Heart, ArrowUp, Coffee } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUp } from "lucide-react";
 import { socialLinksWithEmail, footerData } from "@/lib/data";
 
 export default function Footer() {
@@ -12,102 +11,71 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-background/95 backdrop-blur-sm border-t border-white/10">
-      {/* Main Footer Content */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Brand Section */}
-          <div className="lg:col-span-2">
-            <div className="mb-6">
-              <h3
-                className="text-3xl font-bold bg-gradient-to-r from-violet-400 via-purple-400 to-violet-600 bg-clip-text text-transparent"
-                style={{ fontFamily: "var(--font-pacifico)" }}
-              >
-                {footerData.brandName}
-              </h3>
-              <p className="text-muted-foreground mt-2 max-w-md">
-                {footerData.tagline}
-              </p>
+    <footer className="border-t border-border bg-background">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          {/* Brand & Tagline */}
+          <div className="md:col-span-7 space-y-5">
+            <h3 className="font-serif text-3xl text-foreground tracking-tight">
+              {footerData.brandName}
+              <span className="text-accent-brand">.</span>
+            </h3>
+            <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
+              {footerData.tagline}
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {footerData.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="font-mono text-[11px] px-2.5 py-1 rounded border border-border bg-card text-muted-foreground"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
+          </div>
 
-            {/* Tech Stack */}
-            <div className="mb-6">
-              <h4 className="text-sm font-medium text-foreground/80 mb-3 uppercase tracking-wider">
-                Built With
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {footerData.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="text-xs px-3 py-1 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20"
+          {/* Connect */}
+          <div className="md:col-span-5 md:flex md:flex-col md:items-end">
+            <div className="space-y-4">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                Connect
+              </p>
+              <div className="space-y-2.5">
+                {socialLinksWithEmail.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
                   >
-                    {tech}
-                  </span>
+                    <social.icon className="w-4 h-4" />
+                    <span>{social.username}</span>
+                  </a>
                 ))}
               </div>
             </div>
           </div>
-
-          {/* Connect Section */}
-          <div>
-            <h4 className="text-sm font-medium text-foreground/80 mb-4 uppercase tracking-wider">
-              Connect
-            </h4>
-            <div className="space-y-3">
-              {socialLinksWithEmail.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-3 text-muted-foreground hover:text-violet-400 transition-colors duration-200 group"
-                >
-                  <social.icon className="w-4 h-4" />
-                  <span className="text-sm">{social.username}</span>
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-white/10 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            {/* Copyright */}
-            <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-              <span>
-                © {currentYear} {footerData.copyright.owner}.
-              </span>
-              <span className="flex items-center space-x-1">
-                <span>Made with</span>
-                <Heart className="w-4 h-4 text-red-400 fill-current" />
-                <span>and</span>
-                <Coffee className="w-4 h-4 text-amber-400" />
-              </span>
-            </div>
+        {/* Bottom Bar */}
+        <div className="mt-14 pt-6 border-t border-border/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="font-mono text-xs text-muted-foreground">
+            © {currentYear} {footerData.copyright.owner}. All rights reserved.
+          </p>
 
-            {/* Back to Top */}
-            <Button
-              onClick={scrollToTop}
-              variant="ghost"
-              size="sm"
-              className="group text-muted-foreground hover:text-violet-400 hover:bg-violet-500/10 transition-all duration-200"
-            >
-              <span className="mr-2">Back to top</span>
-              <ArrowUp className="w-4 h-4 group-hover:-translate-y-1 transition-transform duration-200" />
-            </Button>
-          </div>
+          <button
+            id="footer-back-to-top"
+            type="button"
+            onClick={scrollToTop}
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-150 cursor-pointer"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform duration-150" />
+          </button>
         </div>
       </div>
-
-      {/* Background Decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-violet-500/3 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/3 rounded-full blur-3xl" />
-      </div>
-
-      {/* Gradient Border Top */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent" />
     </footer>
   );
 }

@@ -1,16 +1,14 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import RichText from "@/components/ui/rich-text";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { urlFor, type Project } from "@/lib/sanity";
 import {
   ArrowLeft,
-  CheckCircle,
-  ExternalLink,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Github,
-  Tag,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +18,6 @@ interface ProjectDetailProps {
   project: Project;
 }
 
-// Type for Sanity image objects
 interface SanityImageAsset {
   _ref: string;
   _type: string;
@@ -36,7 +33,6 @@ interface SanityImage {
 export default function ProjectDetail({ project }: ProjectDetailProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // Helper function to safely get image URL
   const getImageUrl = (image: SanityImage | unknown): string | null => {
     try {
       const sanityImage = image as SanityImage;
@@ -68,7 +64,6 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
     );
   }, [allImages.length]);
 
-  // Keyboard navigation for gallery
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (allImages.length > 1) {
@@ -86,182 +81,162 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [allImages.length, nextImage, prevImage]);
 
-  const getStatusColor = (status?: string) => {
-    switch (status) {
-      case "completed":
-        return "bg-green-500/10 text-green-300 border-green-500/20";
-      case "in-progress":
-        return "bg-blue-500/10 text-blue-300 border-blue-500/20";
-      case "planned":
-        return "bg-yellow-500/10 text-yellow-300 border-yellow-500/20";
-      case "archived":
-        return "bg-zinc-500/10 text-zinc-300 border-zinc-500/20";
-      default:
-        return "bg-violet-500/10 text-violet-300 border-violet-500/20";
-    }
-  };
-
   return (
-    <div className="min-h-screen w-full bg-black">
-      <div className="relative z-20">
-        {/* Header Navigation */}
-        <div className="sticky top-0 z-50 bg-black/80 backdrop-blur-sm border-b border-violet-500/20">
-          <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 py-4 flex items-center justify-between">
-            <Link
-              href="/#projects"
-              className="inline-flex items-center gap-2 text-violet-300 hover:text-violet-400 transition-colors duration-200"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Projects
-            </Link>
+    <div className="min-h-screen w-full bg-background text-foreground">
+      {/* Sticky Header */}
+      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+          <Link
+            href="/#projects"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Home</span>
+          </Link>
+
+          <div className="flex items-center gap-6">
             <Link
               href="/projects"
-              className="text-violet-300 hover:text-violet-400 transition-colors duration-200 text-sm"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
             >
-              View All Projects
+              All Projects
             </Link>
+            <ThemeToggle />
           </div>
         </div>
+      </header>
 
-        {/* Hero Section */}
-        <section className="py-4">
-          <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 pt-5">
-            <div className="text-center mb-12">
-              <div className="flex items-center justify-center gap-4 mb-6 flex-wrap">
-                {project.category && (
-                  <Badge
-                    variant="outline"
-                    className="bg-violet-500/10 border-violet-500/20 text-violet-300"
-                  >
-                    <Tag className="w-3 h-3 mr-1" />
-                    {project.category.replace("-", " ").toUpperCase()}
-                  </Badge>
-                )}
-                {project.status && (
-                  <Badge
-                    variant="outline"
-                    className={getStatusColor(project.status)}
-                  >
-                    <CheckCircle className="w-3 h-3 mr-1" />
-                    {project.status.replace("-", " ").toUpperCase()}
-                  </Badge>
-                )}
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 font-heading tracking-tight leading-tight bg-gradient-to-r from-violet-600 via-purple-300 to-violet-600 bg-clip-text text-transparent">
-                {project.title}
-              </h1>
-
-              <p className="text-xl text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-8">
-                {project.description}
-              </p>
-
-              {/* Project Links */}
-              <div className="flex justify-center gap-4 flex-wrap">
-                {project.liveUrl && (
-                  <Button
-                    size="lg"
-                    className="bg-violet-600 hover:bg-violet-700 text-white"
-                  >
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      Live Demo
-                    </a>
-                  </Button>
-                )}
-                {project.githubUrl && (
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="border-violet-500/30 text-violet-300 hover:bg-violet-500/10"
-                  >
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
-                    >
-                      <Github className="w-4 h-4" />
-                      Source Code
-                    </a>
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            {/* Main Project Image/Gallery */}
-            {allImages.length > 0 && (
-              <div className="mb-1">
-                {/* Main Image Display */}
-                <div className="relative bg-black rounded-lg overflow-hidden">
-                  {(() => {
-                    const currentImage = allImages[currentImageIndex];
-                    const imageUrl = getImageUrl(currentImage);
-                    return imageUrl ? (
-                      <div className="relative">
-                        <Image
-                          src={imageUrl}
-                          alt={currentImage?.alt || project.title}
-                          width={1600}
-                          height={900}
-                          unoptimized
-                          quality={95}
-                          className="w-full h-auto object-contain"
-                          priority={true}
-                          style={{ maxHeight: "700px" }}
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex items-center justify-center h-96 bg-zinc-800 rounded-lg">
-                        <div className="text-center text-zinc-400">
-                          <div className="text-6xl mb-4">�</div>
-                          <h3 className="text-xl font-medium mb-2">
-                            {project.title}
-                          </h3>
-                          <p className="text-zinc-500">No image available</p>
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </div>
-              </div>
+      <main className="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-24">
+        {/* Header Metadata & Title */}
+        <div className="max-w-3xl space-y-6 mb-12">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+            {project.category && (
+              <span>{project.category.replace("-", " ")}</span>
             )}
+            {project.category && project.status && <span>·</span>}
+            {project.status && (
+              <span className="text-accent-brand">
+                {project.status.replace("-", " ")}
+              </span>
+            )}
+          </div>
 
-            {/* Technologies Section */}
-            <div className="flex flex-wrap gap-2 mt-5">
-              {project.technologies.map((tech) => (
-                <Badge
-                  key={tech}
-                  variant="secondary"
-                  className="bg-violet-500/10 text-violet-300 border-violet-500/20 hover:bg-violet-500/20 transition-colors duration-200 text-sm px-3 py-1"
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-[-0.025em] leading-[1.06] text-foreground">
+            {project.title}
+          </h1>
+
+          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed font-light">
+            {project.description}
+          </p>
+
+          {/* Action Links */}
+          {(project.liveUrl || project.githubUrl) && (
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity duration-200"
                 >
-                  {tech}
-                </Badge>
-              ))}
+                  <span>Live Demo</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-card text-foreground text-sm font-medium hover:border-foreground/40 transition-colors duration-200"
+                >
+                  <Github className="w-4 h-4" />
+                  <span>Source Code</span>
+                </a>
+              )}
             </div>
-          </div>
-        </section>
+          )}
+        </div>
 
-        {/* Project Details */}
-        <section className="py-12 pt-4">
-          <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
-            {/* Single Column Layout */}
-            <div className="space-y-8">
-              {/* Project Content */}
-              {project.content && project.content.length > 0 ? (
-                <Card className="p-6 bg-card/30 border-violet-500/20">
-                  <RichText value={project.content} />
-                </Card>
-              ) : null}
+        {/* Main Image / Gallery */}
+        {allImages.length > 0 && (
+          <div className="mb-10 space-y-3">
+            <div className="relative rounded-xl border border-border bg-card overflow-hidden">
+              {(() => {
+                const currentImage = allImages[currentImageIndex];
+                const imageUrl = getImageUrl(currentImage);
+                return imageUrl ? (
+                  <div className="relative">
+                    <Image
+                      src={imageUrl}
+                      alt={currentImage?.alt || project.title}
+                      width={1600}
+                      height={900}
+                      unoptimized
+                      quality={95}
+                      className="w-full h-auto object-contain"
+                      priority={true}
+                      style={{ maxHeight: "700px" }}
+                    />
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-center h-80 bg-muted">
+                    <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                      No image available
+                    </p>
+                  </div>
+                );
+              })()}
+
+              {allImages.length > 1 && (
+                <div className="absolute bottom-4 right-4 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={prevImage}
+                    aria-label="Previous image"
+                    className="w-9 h-9 rounded-full border border-border bg-background/90 backdrop-blur-sm text-foreground inline-flex items-center justify-center hover:bg-background transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextImage}
+                    aria-label="Next image"
+                    className="w-9 h-9 rounded-full border border-border bg-background/90 backdrop-blur-sm text-foreground inline-flex items-center justify-center hover:bg-background transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
             </div>
+
+            {allImages.length > 1 && (
+              <p className="font-mono text-xs text-muted-foreground text-right">
+                {currentImageIndex + 1} / {allImages.length}
+              </p>
+            )}
           </div>
-        </section>
-      </div>
+        )}
+
+        {/* Technologies */}
+        <div className="flex flex-wrap gap-2 pb-10 border-b border-border">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="font-mono text-xs px-3 py-1 rounded-md border border-border bg-card text-muted-foreground"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Rich Text Content */}
+        {project.content && project.content.length > 0 && (
+          <div className="pt-10 max-w-3xl">
+            <RichText value={project.content} />
+          </div>
+        )}
+      </main>
     </div>
   );
 }

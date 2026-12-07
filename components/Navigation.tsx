@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
-    { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
@@ -24,91 +23,89 @@ export default function Navigation() {
   };
 
   return (
-    <div className="fixed z-50 w-full">
-      <nav className="overflow-visible w-full pt-1 glass-nav">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 relative z-10">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <div className="flex-shrink-0">
+    <header className="fixed top-0 left-0 right-0 z-50 tabletop-header">
+      <nav
+        aria-label="Primary"
+        className="max-w-5xl mx-auto px-6 sm:px-10 py-4 sm:py-5 flex items-center justify-between"
+      >
+        {/* Brand + Subtle Badge (Tabletop-inspired) */}
+        <a
+          id="nav-logo"
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("#home");
+          }}
+          className="inline-flex items-center gap-2.5 group"
+        >
+          <span className="font-heading text-lg sm:text-xl font-bold tracking-tight text-foreground">
+            Rachid Oudouch
+          </span>
+          <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md border border-foreground/20 font-mono text-[11px] font-medium text-muted-foreground">
+            Portfolio
+          </span>
+        </a>
+
+        {/* Desktop Links + Theme Toggle */}
+        <div className="hidden md:flex items-center gap-2">
+          <div className="flex items-center gap-1 mr-2">
+            {navItems.map((item) => (
               <a
-                href="#home"
+                key={item.name}
+                href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection("#home");
+                  scrollToSection(item.href);
                 }}
-                className="flex items-center space-x-2 group cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors duration-200"
               >
-                <span
-                  className="text-2xl group-hover:text-violet-400 transition-colors duration-200"
-                  style={{ fontFamily: "var(--font-pacifico)" }}
-                >
-                  R.O.
-                </span>
+                {item.name}
               </a>
-            </div>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:block">
-              <div className="flex items-center space-x-1">
-                {navItems.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToSection(item.href);
-                    }}
-                    className="text-foreground/80 hover:text-foreground px-4 py-2 text-sm font-medium transition-all duration-200 relative group rounded-lg hover:bg-foreground/5"
-                  >
-                    {item.name}
-                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-violet-600 via-purple-300 to-violet-600 group-hover:w-full transition-all duration-300 rounded-full"></span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <div className="md:hidden">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-9 h-9 text-foreground/80 hover:text-foreground hover:bg-foreground/10 rounded-lg relative z-20"
-              >
-                {isMenuOpen ? (
-                  <X className="h-4 w-4" />
-                ) : (
-                  <Menu className="h-4 w-4" />
-                )}
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </div>
+            ))}
           </div>
+          <ThemeToggle />
+        </div>
+
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMenuOpen}
+            className="w-9 h-9 inline-flex items-center justify-center rounded-full border border-border bg-card text-foreground shadow-xs hover:bg-muted transition-colors duration-200 cursor-pointer"
+          >
+            {isMenuOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
+          </button>
         </div>
       </nav>
 
-      {/* Mobile Navigation */}
+      {/* Mobile Drawer */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 mt-2 z-30">
-          <div className="mx-4 rounded-xl bg-background/90 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden">
-            <div className="px-4 py-3 space-y-1">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }}
-                  className="text-foreground/80 hover:text-foreground hover:bg-foreground/10 block px-4 py-3 rounded-lg text-base font-medium transition-all duration-200"
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
+        <div className="md:hidden px-6 pb-4">
+          <div className="tabletop-card rounded-2xl p-2 flex flex-col gap-1">
+            {navItems.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.href);
+                }}
+                className="px-4 py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors duration-200"
+              >
+                {item.name}
+              </a>
+            ))}
           </div>
         </div>
       )}
-    </div>
+    </header>
   );
 }
