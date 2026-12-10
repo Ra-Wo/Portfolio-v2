@@ -49,6 +49,7 @@ const skillCategories = [
     skills: [
       { name: "TypeScript", detail: "End-to-end type safety" },
       { name: "JavaScript", detail: "Modern ES2024+ runtime" },
+      { name: "Go (Golang)", detail: "Concurrent services & CLI tools" },
       { name: "C", detail: "Systems & memory management" },
       { name: "C++", detail: "Performance & OOP" },
       { name: "Kotlin", detail: "Android & JVM tooling" },
@@ -140,21 +141,21 @@ export default function Skills() {
           })}
         </div>
 
-        {/* Fanned Tilted Card Deck (Tabletop-inspired) */}
-        <div className="grid grid-cols-1 items-center relative max-w-4xl mx-auto">
+        {/* Fanned 3D Card Deck (Tabletop-inspired) */}
+        <div
+          className="grid grid-cols-1 items-center relative max-w-4xl mx-auto"
+          style={{ perspective: 1200 }}
+        >
           {skillCategories.map((cat, idx) => {
             const offset = idx - activeIndex;
+            const absOffset = Math.abs(offset);
             const isActive = offset === 0;
-            const rotate = isActive
-              ? idx % 2 === 0
-                ? -0.6
-                : 0.6
-              : offset < 0
-                ? -3.5
-                : 3.5;
-            const scale = isActive ? 1 : 0.94;
-            const opacity = isActive ? 1 : 0.25;
-            const y = isActive ? 0 : 14;
+            const rotate = isActive ? 0 : offset * 3.2;
+            const rotateY = isActive ? 0 : Math.max(-10, Math.min(10, offset * -4.5));
+            const x = isActive ? 0 : offset * 26;
+            const y = isActive ? 0 : absOffset * 14;
+            const scale = isActive ? 1 : Math.max(0.86, 1 - absOffset * 0.055);
+            const opacity = isActive ? 1 : Math.max(0.22, 0.72 - absOffset * 0.22);
 
             return (
               <motion.div
@@ -163,21 +164,35 @@ export default function Skills() {
                 aria-hidden={!isActive}
                 onClick={() => !isActive && setActiveIndex(idx)}
                 animate={{
+                  x,
+                  y,
                   rotate,
+                  rotateY,
                   scale,
                   opacity,
-                  y,
                 }}
+                whileHover={
+                  !isActive
+                    ? {
+                        y: y - 6,
+                        opacity: Math.min(0.9, opacity + 0.2),
+                      }
+                    : undefined
+                }
                 transition={{
-                  duration: 0.54,
-                  ease: [0.22, 1, 0.36, 1],
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 25,
+                  mass: 0.9,
                 }}
                 style={{
                   gridArea: "1 / 1 / 2 / 2",
-                  zIndex: isActive ? 20 : 10 - Math.abs(offset),
-                  pointerEvents: isActive ? "auto" : "none",
+                  zIndex: isActive ? 30 : 20 - absOffset,
+                  transformStyle: "preserve-3d",
                 }}
-                className="tabletop-card rounded-[1.75rem] sm:rounded-[2rem] p-6 sm:p-10"
+                className={`tabletop-card rounded-[1.75rem] sm:rounded-[2rem] p-6 sm:p-10 ${
+                  !isActive ? "cursor-pointer select-none" : ""
+                }`}
               >
                 <div className="space-y-6">
                   <div className="space-y-2.5">
@@ -197,10 +212,20 @@ export default function Skills() {
                   {/* Nested Warm Inner Container (Tabletop signature) */}
                   <div className="rounded-2xl bg-background p-4 sm:p-5 border border-foreground/8">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {cat.skills.map((skill) => (
-                        <div
+                      {cat.skills.map((skill, skillIdx) => (
+                        <motion.div
                           key={skill.name}
-                          className="p-4 rounded-xl bg-card border border-foreground/8 hover:border-foreground/20 hover:-translate-y-0.5 transition-all duration-200"
+                          animate={
+                            isActive
+                              ? { opacity: 1, y: 0, scale: 1 }
+                              : { opacity: 0.4, y: 6, scale: 0.97 }
+                          }
+                          transition={{
+                            duration: 0.32,
+                            delay: isActive ? 0.06 + skillIdx * 0.035 : 0,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="p-4 rounded-xl bg-card border border-foreground/8 hover:border-foreground/20 hover:-translate-y-0.5 transition-colors duration-200"
                         >
                           <p className="font-heading font-semibold text-sm text-foreground">
                             {skill.name}
@@ -208,7 +233,7 @@ export default function Skills() {
                           <p className="mt-1 font-mono text-xs text-muted-foreground tabular-nums">
                             {skill.detail}
                           </p>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
                   </div>
