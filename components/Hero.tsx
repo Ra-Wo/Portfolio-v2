@@ -216,7 +216,7 @@ export default function Hero() {
               </span>
             </div>
             <p className="text-sm text-muted-foreground">
-              {heroData.role} · Casablanca, Morocco
+              {heroData.role} · Morocco
             </p>
           </div>
 
