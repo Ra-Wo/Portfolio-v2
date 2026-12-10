@@ -85,8 +85,8 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
     <div className="min-h-screen w-full bg-background text-foreground">
       <Navigation />
 
-      <main className="max-w-5xl mx-auto px-6 sm:px-10 pt-28 sm:pt-36 pb-20 sm:pb-24">
-        <div className="flex items-center justify-between gap-4 mb-8">
+      <main className="max-w-5xl mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-20 sm:pb-24">
+        <div className="flex items-center justify-between gap-4 mb-6">
           <Link
             href="/projects"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"

@@ -153,9 +153,9 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-20 sm:py-28 bg-background">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10">
-        <div className="tabletop-card p-8 sm:p-12 lg:p-14 rounded-[2.5rem] sm:rounded-[3rem]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+      <div className="max-w-5xl mx-auto px-4 sm:px-10">
+        <div className="tabletop-card p-5 sm:p-10 lg:p-14 rounded-3xl sm:rounded-[3rem]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
           {/* Left Column — Editorial Intro & Contact Info */}
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-4">
@@ -220,7 +220,7 @@ export default function Contact() {
 
           {/* Right Column — Clean Editorial Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-2xl border border-border bg-background">
+            <div className="pt-8 border-t border-border sm:border sm:p-8 sm:rounded-2xl sm:bg-background">
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">

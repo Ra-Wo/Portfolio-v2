@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -8,8 +8,16 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navItems = [
     { name: "About", href: "#about" },
@@ -36,10 +44,18 @@ export default function Navigation() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 tabletop-header">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "px-4 sm:px-6 pt-3" : "px-0 pt-0"
+      }`}
+    >
       <nav
         aria-label="Primary"
-        className="max-w-5xl mx-auto px-6 sm:px-10 py-4 sm:py-5 flex items-center justify-between"
+        className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+          scrolled
+            ? "max-w-4xl px-5 sm:px-6 py-2.5 rounded-full bg-card/80 backdrop-blur-xl border border-border/80 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.35)]"
+            : "max-w-5xl px-6 sm:px-10 py-4 sm:py-5 rounded-none bg-transparent border border-transparent shadow-none"
+        }`}
       >
         {/* Brand + Subtle Badge */}
         <Link
