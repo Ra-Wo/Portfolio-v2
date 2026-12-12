@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { Analytics } from "@vercel/analytics/next";
 import { cn } from "@/lib/utils";
 import { siteMetadata } from "@/lib/data";
@@ -75,6 +76,7 @@ export default function RootLayout({
           enableSystem={true}
           disableTransitionOnChange
         >
+          <SmoothScroll />
           {children}
         </ThemeProvider>
         <Analytics />
