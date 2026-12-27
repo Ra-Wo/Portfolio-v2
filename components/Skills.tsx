@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { Layers, Database, Code2, Wrench, CheckCircle2 } from "lucide-react";
 
 const skillCategories = [
   {
     id: "frontend",
     label: "Frontend & Mobile",
+    icon: Layers,
     accent: "#4285F4",
     tint: "bg-[#4285F4]/12 text-[#1A56DB] dark:text-[#8AB4F8]",
     title: "Responsive web & cross-platform mobile.",
@@ -24,6 +26,7 @@ const skillCategories = [
   {
     id: "backend",
     label: "Backend & Data",
+    icon: Database,
     accent: "#34A853",
     tint: "bg-[#34A853]/12 text-[#137333] dark:text-[#81C995]",
     title: "Scalable APIs & structured data.",
@@ -41,6 +44,7 @@ const skillCategories = [
   {
     id: "languages",
     label: "Languages",
+    icon: Code2,
     accent: "#E8710A",
     tint: "bg-[#E8710A]/12 text-[#B45309] dark:text-[#FDBA74]",
     title: "From low-level systems to full-stack.",
@@ -57,191 +61,154 @@ const skillCategories = [
   },
   {
     id: "tools",
-    label: "Tools & Exploring",
+    label: "Tools & More",
+    icon: Wrench,
     accent: "#00ACC1",
     tint: "bg-[#00ACC1]/12 text-[#0E7490] dark:text-[#67E8F9]",
-    title: "Modern workflows & what's next.",
+    title: "Modern workflows & specialized stacks.",
     description:
-      "Everyday engineering tools alongside areas I'm actively exploring.",
+      "Everyday engineering tools alongside systems, 3D graphics, and AI workflows I build with.",
     skills: [
       { name: "Git & Docker", detail: "Version control & containers" },
       { name: "Figma & Vercel", detail: "Design handoff & edge deploy" },
       { name: "Zod", detail: "Runtime schema validation" },
-      { name: "System Design", detail: "Currently exploring" },
-      { name: "WebGL & Unity", detail: "Currently exploring" },
-      { name: "AI/ML & GraphQL", detail: "Currently exploring" },
+      { name: "System Design", detail: "Scalable architecture & data flows" },
+      { name: "WebGL & Unity", detail: "Real-time 3D & interactive graphics" },
+      { name: "AI/ML & GraphQL", detail: "LLM integrations & typed APIs" },
     ],
   },
 ];
 
 export default function Skills() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const active = skillCategories[activeIndex];
+  const ActiveIcon = active.icon;
 
   return (
-    <section id="skills" className="py-20 sm:py-28 bg-background overflow-x-clip">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10">
-        {/* Centered Header */}
+    <section id="skills" className="py-20 sm:py-28 bg-background">
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-10">
+        {/* Luma-style Two-Tone Editorial Header */}
         <motion.div
           initial={{ opacity: 0.4, filter: "blur(6px)", y: 18 }}
           whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-2xl mx-auto space-y-4 mb-10"
+          className="text-center max-w-3xl mx-auto space-y-3 mb-10"
         >
-          <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
-            Tools for every layer of the stack
+          <p className="luma-eyebrow">Stack</p>
+          <h2 className="font-heading text-3xl sm:text-[3.25rem] font-bold tracking-[-0.04em] text-foreground leading-[1.06]">
+            Tools for every layer.
+            <span className="block luma-faint font-semibold">
+              From pixels to production.
+            </span>
           </h2>
-          <p className="text-base sm:text-xl text-muted-foreground leading-relaxed text-balance">
-            Switch between categories to explore the technologies I use to build
-            and ship products.
-          </p>
         </motion.div>
 
-        {/* Sliding Pill Tab Bar (Tabletop-inspired) */}
-        <div
-          role="tablist"
-          aria-label="Skill categories"
-          className="flex flex-wrap items-center justify-center gap-1.5 mb-12"
-        >
-          {skillCategories.map((cat, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={cat.id}
-                role="tab"
-                aria-selected={isActive}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`relative px-4 sm:px-5 py-2 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                  isActive
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="skills-active-pill"
-                    transition={{
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 32,
-                    }}
-                    className="absolute inset-0 rounded-full bg-foreground/10 dark:bg-foreground/15"
-                  />
-                )}
-                <span className="relative z-10 inline-flex items-center gap-2">
-                  <span
-                    className="w-2 h-2 rounded-full"
-                    style={{ backgroundColor: cat.accent }}
-                  />
-                  {cat.label}
+        {/* Luma-style Segmented Pill Tab Bar */}
+        <div className="flex justify-center mb-10">
+          <div
+            role="tablist"
+            aria-label="Skill categories"
+            className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-full luma-surface border border-border"
+          >
+            {skillCategories.map((cat, idx) => {
+              const isActive = idx === activeIndex;
+              const Icon = cat.icon;
+              return (
+                <button
+                  key={cat.id}
+                  role="tab"
+                  aria-selected={isActive}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                    isActive
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="skills-active-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-0 rounded-full bg-card border border-border shadow-[0_2px_8px_rgba(19,19,22,0.06)] dark:shadow-none"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    <Icon className="w-3.5 h-3.5" />
+                    {cat.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Luma-style 2-Column Showcase Panel */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            role="tabpanel"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+          >
+            {/* Left: Category Summary Card */}
+            <div className="lg:col-span-5 luma-card rounded-[22px] p-7 sm:p-9 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${active.tint}`}
+                >
+                  <ActiveIcon className="w-3.5 h-3.5" />
+                  {active.label}
                 </span>
-              </button>
-            );
-          })}
-        </div>
+                <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-foreground leading-[1.12]">
+                  {active.title}
+                </h3>
+                <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                  {active.description}
+                </p>
+              </div>
 
-        {/* Fanned 3D Card Deck (Tabletop-inspired) */}
-        <div
-          className="grid grid-cols-1 items-center relative max-w-4xl mx-auto"
-          style={{ perspective: 1200 }}
-        >
-          {skillCategories.map((cat, idx) => {
-            const offset = idx - activeIndex;
-            const absOffset = Math.abs(offset);
-            const isActive = offset === 0;
-            const rotate = isActive ? 0 : offset * 3.2;
-            const rotateY = isActive ? 0 : Math.max(-10, Math.min(10, offset * -4.5));
-            const x = isActive ? 0 : offset * 26;
-            const y = isActive ? 0 : absOffset * 14;
-            const scale = isActive ? 1 : Math.max(0.86, 1 - absOffset * 0.055);
-            const opacity = isActive ? 1 : Math.max(0.22, 0.72 - absOffset * 0.22);
+              <div className="pt-4 border-t border-border flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                <CheckCircle2 className="w-4 h-4 text-[#4a6e16] dark:text-[#b8f25c] shrink-0" />
+                <span>Battle-tested in production web &amp; mobile products</span>
+              </div>
+            </div>
 
-            return (
-              <motion.div
-                key={cat.id}
-                role="tabpanel"
-                aria-hidden={!isActive}
-                onClick={() => !isActive && setActiveIndex(idx)}
-                animate={{
-                  x,
-                  y,
-                  rotate,
-                  rotateY,
-                  scale,
-                  opacity,
-                }}
-                whileHover={
-                  !isActive
-                    ? {
-                        y: y - 6,
-                        opacity: Math.min(0.9, opacity + 0.2),
-                      }
-                    : undefined
-                }
-                transition={{
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 25,
-                  mass: 0.9,
-                }}
-                style={{
-                  gridArea: "1 / 1 / 2 / 2",
-                  zIndex: isActive ? 30 : 20 - absOffset,
-                  transformStyle: "preserve-3d",
-                }}
-                className={`tabletop-card rounded-[1.75rem] sm:rounded-[2rem] p-6 sm:p-10 ${
-                  !isActive ? "cursor-pointer select-none" : ""
-                }`}
-              >
-                <div className="space-y-6">
-                  <div className="space-y-2.5">
-                    <span
-                      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${cat.tint}`}
-                    >
-                      {cat.label}
-                    </span>
-                    <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-[1.12]">
-                      {cat.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
-                      {cat.description}
+            {/* Right: Inset Soft-Surface Skill Tiles */}
+            <div className="lg:col-span-7 luma-card rounded-[22px] p-4 sm:p-5">
+              <div className="h-full rounded-[16px] luma-surface p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {active.skills.map((skill, skillIdx) => (
+                  <motion.div
+                    key={skill.name}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.25,
+                      delay: skillIdx * 0.035,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="p-4 rounded-[14px] bg-card border border-border hover:border-foreground/20 transition-colors duration-200 flex flex-col justify-between gap-1.5"
+                  >
+                    <p className="font-heading font-bold text-[15px] text-foreground">
+                      {skill.name}
                     </p>
-                  </div>
-
-                  {/* Nested Warm Inner Container (Tabletop signature) */}
-                  <div className="rounded-2xl bg-background p-4 sm:p-5 border border-foreground/8">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {cat.skills.map((skill, skillIdx) => (
-                        <motion.div
-                          key={skill.name}
-                          animate={
-                            isActive
-                              ? { opacity: 1, y: 0, scale: 1 }
-                              : { opacity: 0.4, y: 6, scale: 0.97 }
-                          }
-                          transition={{
-                            duration: 0.32,
-                            delay: isActive ? 0.06 + skillIdx * 0.035 : 0,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className="p-4 rounded-xl bg-card border border-foreground/8 hover:border-foreground/20 hover:-translate-y-0.5 transition-colors duration-200"
-                        >
-                          <p className="font-heading font-semibold text-sm text-foreground">
-                            {skill.name}
-                          </p>
-                          <p className="mt-1 font-mono text-xs text-muted-foreground tabular-nums">
-                            {skill.detail}
-                          </p>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+                    <p className="font-mono text-xs text-muted-foreground tabular-nums">
+                      {skill.detail}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

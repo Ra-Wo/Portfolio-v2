@@ -4,14 +4,12 @@ import RichText from "@/components/ui/rich-text";
 import Navigation from "@/components/Navigation";
 import { urlFor, type Project } from "@/lib/sanity";
 import {
-  ArrowLeft,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Github,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 interface ProjectDetailProps {
@@ -86,24 +84,17 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
       <Navigation />
 
       <main className="max-w-5xl mx-auto px-6 sm:px-10 pt-24 sm:pt-28 pb-20 sm:pb-24">
-        <div className="flex items-center justify-between gap-4 mb-6">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>All Projects</span>
-          </Link>
-        </div>
         {/* Header Metadata & Title */}
         <div className="max-w-3xl space-y-6 mb-12">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2">
             {project.category && (
-              <span>{project.category.replace("-", " ")}</span>
+              <span className="inline-flex items-center px-3 py-1 rounded-full luma-surface border border-border text-xs font-medium text-muted-foreground capitalize">
+                {project.category.replace("-", " ")}
+              </span>
             )}
-            {project.category && project.status && <span>·</span>}
             {project.status && (
-              <span className="text-accent-brand">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#b8f25c]/25 text-[#365314] dark:bg-[#b8f25c]/15 dark:text-[#b8f25c] text-xs font-semibold capitalize">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#65a30d] dark:bg-[#b8f25c]" />
                 {project.status.replace("-", " ")}
               </span>
             )}
@@ -113,7 +104,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             {project.title}
           </h1>
 
-          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed font-light">
+          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
             {project.description}
           </p>
 
@@ -207,16 +198,18 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
         )}
 
         {/* Technologies */}
-        <div className="flex flex-wrap gap-2 pb-10 border-b border-border">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="font-mono text-xs px-3 py-1 rounded-md border border-border bg-card text-muted-foreground"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        {(project.technologies?.length ?? 0) > 0 && (
+          <div className="flex flex-wrap gap-2 pb-10 border-b border-border">
+            {(project.technologies ?? []).map((tech) => (
+              <span
+                key={tech}
+                className="font-mono text-xs px-3 py-1 rounded-md border border-border bg-card text-muted-foreground"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Rich Text Content */}
         {project.content && project.content.length > 0 && (

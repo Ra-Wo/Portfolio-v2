@@ -74,30 +74,31 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-20 sm:py-28 bg-background">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10">
-        {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-4 mb-14">
-          <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
-            Featured Projects
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-10">
+        {/* Luma-style Two-Tone Editorial Header */}
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-14">
+          <p className="luma-eyebrow">Projects</p>
+          <h2 className="font-heading text-3xl sm:text-[3.25rem] font-bold tracking-[-0.04em] text-foreground leading-[1.06]">
+            Featured work.
+            <span className="block luma-faint font-semibold">
+              Built to ship and scale.
+            </span>
           </h2>
-          <p className="text-base sm:text-xl text-muted-foreground leading-relaxed text-balance">
-            A curated selection of recent applications and experiments built
-            with modern web technologies.
-          </p>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.slice(0, 9).map((project, index) => {
             const imageUrl = getImageUrl(project.image);
+            const technologies = project.technologies ?? [];
             return (
               <article
                 key={project._id || index}
-                className="group tabletop-card flex flex-col rounded-[1.75rem] overflow-hidden hover:-translate-y-1 transition-all duration-200"
+                className="group luma-card flex flex-col rounded-[22px] overflow-hidden hover:-translate-y-1 transition-all duration-200"
               >
                 <Link
                   href={`/projects/${project.slug.current}`}
-                  className="block relative aspect-[16/10] overflow-hidden bg-muted"
+                  className="block relative aspect-[16/10] overflow-hidden luma-surface"
                 >
                   {imageUrl ? (
                     <Image
@@ -122,7 +123,7 @@ export default function Projects() {
                       href={`/projects/${project.slug.current}`}
                       className="block"
                     >
-                      <h3 className="font-serif text-2xl text-foreground group-hover:text-accent-brand transition-colors duration-200 leading-snug">
+                      <h3 className="font-heading text-xl font-bold tracking-tight text-foreground group-hover:opacity-75 transition-opacity duration-200 leading-snug">
                         {project.title}
                       </h3>
                     </Link>
@@ -133,21 +134,23 @@ export default function Projects() {
 
                   <div className="space-y-4">
                     {/* Tech Tags */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-background text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 3 && (
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-background text-muted-foreground">
-                          +{project.technologies.length - 3}
-                        </span>
-                      )}
-                    </div>
+                    {technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {technologies.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-background text-muted-foreground"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {technologies.length > 3 && (
+                          <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-background text-muted-foreground">
+                            +{technologies.length - 3}
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     {/* Links */}
                     {(project.liveUrl || project.githubUrl) && (
@@ -157,7 +160,7 @@ export default function Projects() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:text-accent-brand transition-colors duration-150"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:opacity-70 transition-opacity duration-150"
                           >
                             <span>Live Demo</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -188,7 +191,7 @@ export default function Projects() {
           <Link
             id="view-all-projects-link"
             href="/projects"
-            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-border bg-card text-sm font-medium text-foreground hover:border-foreground/40 transition-colors duration-200"
+            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-[14px] luma-surface border border-border text-sm font-semibold text-foreground hover:border-foreground/30 transition-colors duration-200"
           >
             <span>View All Projects</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />

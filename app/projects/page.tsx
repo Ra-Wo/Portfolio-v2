@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import { client, projectsQuery, urlFor, type Project } from "@/lib/sanity";
 
@@ -39,13 +39,6 @@ export default async function ProjectsPage() {
       <Navigation />
 
       <main className="max-w-5xl mx-auto px-6 sm:px-10 pt-28 sm:pt-36 pb-20 sm:pb-24">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150 mb-8"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Home</span>
-        </Link>
         {/* Page Header */}
         <div className="max-w-2xl space-y-4 mb-16">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
@@ -54,7 +47,7 @@ export default async function ProjectsPage() {
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-[-0.025em] leading-[1.06] text-foreground">
             All Projects
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-light">
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             A complete archive of my work across full-stack web applications,
             systems programming, and interactive experiments.
           </p>
@@ -71,11 +64,12 @@ export default async function ProjectsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.map((project) => {
               const imageUrl = getImageUrl(project.image);
+              const technologies = project.technologies ?? [];
               return (
                 <Link
                   key={project._id}
                   href={`/projects/${project.slug.current}`}
-                  className="group flex flex-col rounded-xl border border-border bg-card overflow-hidden hover:border-foreground/30 transition-colors duration-200"
+                  className="group luma-card flex flex-col rounded-[22px] overflow-hidden hover:-translate-y-1 transition-all duration-200"
                 >
                   <div className="aspect-[16/10] relative overflow-hidden bg-muted border-b border-border">
                     {imageUrl ? (
@@ -106,12 +100,14 @@ export default async function ProjectsPage() {
                             <span>·</span>
                           )}
                           {project.featured && (
-                            <span className="text-accent-brand">Featured</span>
+                            <span className="text-[#4a6e16] dark:text-[#b8f25c] font-semibold">
+                              Featured
+                            </span>
                           )}
                         </div>
                       )}
 
-                      <h2 className="font-serif text-2xl text-foreground group-hover:text-accent-brand transition-colors duration-200 leading-snug">
+                      <h2 className="font-heading text-xl font-bold tracking-tight text-foreground group-hover:opacity-70 transition-opacity duration-200 leading-snug">
                         {project.title}
                       </h2>
 
@@ -120,21 +116,23 @@ export default async function ProjectsPage() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 pt-2">
-                      {project.technologies.slice(0, 3).map((tech, index) => (
-                        <span
-                          key={`${project._id}-tech-${index}`}
-                          className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-background text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 3 && (
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-background text-muted-foreground">
-                          +{project.technologies.length - 3}
-                        </span>
-                      )}
-                    </div>
+                    {technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-2">
+                        {technologies.slice(0, 3).map((tech, index) => (
+                          <span
+                            key={`${project._id}-tech-${index}`}
+                            className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-background text-muted-foreground"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {technologies.length > 3 && (
+                          <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-border bg-background text-muted-foreground">
+                            +{technologies.length - 3}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </Link>
               );
@@ -147,7 +145,7 @@ export default async function ProjectsPage() {
           <h2 className="font-serif text-3xl sm:text-4xl text-foreground">
             Interested in working together?
           </h2>
-          <p className="text-base text-muted-foreground max-w-xl mx-auto font-light">
+          <p className="text-base text-muted-foreground max-w-xl mx-auto">
             I&apos;m always open to discussing new opportunities and exciting
             projects.
           </p>

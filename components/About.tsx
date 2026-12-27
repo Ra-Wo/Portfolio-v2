@@ -170,23 +170,23 @@ const steps = [
 export default function About() {
   return (
     <section id="about" className="py-20 sm:py-28 bg-background">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-20 sm:space-y-28">
-        {/* Tabletop-inspired 3-Step Card with Dashed Curved SVG Connector */}
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-10 space-y-28 sm:space-y-40">
+        {/* Luma-inspired 3-Step Process Card */}
         <motion.div
           initial={{ opacity: 0.4, filter: "blur(6px)", y: 20, scale: 0.98 }}
           whileInView={{ opacity: 1, filter: "blur(0px)", y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="tabletop-card rounded-[2rem] sm:rounded-[2.75rem] p-8 sm:p-12 md:pb-24 relative overflow-hidden"
+          className="luma-card rounded-[22px] p-8 sm:p-12 md:pb-28 relative overflow-hidden"
         >
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
-              How I bring ideas to life
+            <p className="luma-eyebrow">Process</p>
+            <h2 className="font-heading text-3xl sm:text-[3rem] font-bold tracking-[-0.04em] text-foreground leading-[1.06]">
+              How ideas ship.
+              <span className="block luma-faint font-semibold">
+                Three focused steps.
+              </span>
             </h2>
-            <p className="text-base sm:text-xl text-muted-foreground leading-relaxed text-balance">
-              From system architecture at 1337 Coding School to shipping
-              production web and mobile apps in three focused steps.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
@@ -211,7 +211,7 @@ export default function About() {
           {/* Dashed Curved Connector Path + Circular Icon Badges (Desktop) */}
           <div
             aria-hidden="true"
-            className="hidden md:block absolute bottom-6 left-0 right-0 h-16 pointer-events-none"
+            className="hidden md:block absolute bottom-8 left-0 right-0 h-16 pointer-events-none"
           >
             <svg
               viewBox="0 0 900 70"
@@ -252,13 +252,14 @@ export default function About() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-12"
         >
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
-              Experience
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <p className="luma-eyebrow">Experience</p>
+            <h2 className="font-heading text-3xl sm:text-[3.25rem] font-bold tracking-[-0.04em] text-foreground leading-[1.06]">
+              Where I&apos;ve built.
+              <span className="block luma-faint font-semibold">
+                Teams &amp; products shipped.
+              </span>
             </h2>
-            <p className="text-base sm:text-xl text-muted-foreground leading-relaxed text-balance">
-              Teams and products I&apos;ve helped build across web and mobile.
-            </p>
           </div>
 
           <div className="relative space-y-8">
@@ -448,13 +449,14 @@ export default function About() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-12"
         >
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
-              Education
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <p className="luma-eyebrow">Education</p>
+            <h2 className="font-heading text-3xl sm:text-[3rem] font-bold tracking-[-0.04em] text-foreground leading-[1.06]">
+              Computer science roots.
+              <span className="block luma-faint font-semibold">
+                Peer-to-peer engineering.
+              </span>
             </h2>
-            <p className="text-base sm:text-xl text-muted-foreground leading-relaxed text-balance">
-              Where I built my computer science foundations through peer-to-peer engineering.
-            </p>
           </div>
 
           <div className="space-y-8">

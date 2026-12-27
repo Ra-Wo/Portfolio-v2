@@ -149,24 +149,22 @@ export default function Contact() {
     formData.name && formData.email && formData.subject && formData.message;
 
   const inputClasses =
-    "w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-foreground transition-colors duration-150";
+    "w-full rounded-[12px] border border-border luma-surface px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-foreground/40 transition-colors duration-150";
 
   return (
     <section id="contact" className="py-20 sm:py-28 bg-background">
-      <div className="max-w-5xl mx-auto px-4 sm:px-10">
-        <div className="tabletop-card p-5 sm:p-10 lg:p-14 rounded-3xl sm:rounded-[3rem]">
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-10">
+        <div className="luma-card p-6 sm:p-10 lg:p-14 rounded-[22px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
           {/* Left Column — Editorial Intro & Contact Info */}
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-4">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                04 / Contact
-              </p>
-              <h2 className="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-foreground leading-[1.08]">
+              <p className="luma-eyebrow">Contact</p>
+              <h2 className="font-heading text-4xl sm:text-[3rem] font-bold tracking-[-0.04em] text-foreground leading-[1.06]">
                 Let&apos;s work{" "}
-                <span className="italic text-accent-brand">together.</span>
+                <span className="luma-faint font-semibold">together.</span>
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed font-light">
+              <p className="text-base text-muted-foreground leading-relaxed">
                 I&apos;m always open to discussing new opportunities, freelance
                 projects, or interesting engineering problems.
               </p>
@@ -181,12 +179,12 @@ export default function Contact() {
                   className="py-4 flex items-center justify-between gap-4 group"
                 >
                   <div className="flex items-center gap-3.5">
-                    <item.icon className="w-4 h-4 text-muted-foreground group-hover:text-accent-brand transition-colors duration-150" />
+                    <item.icon className="w-4 h-4 text-muted-foreground group-hover:text-[#4a6e16] dark:group-hover:text-[#b8f25c] transition-colors duration-150" />
                     <div>
                       <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                         {item.label}
                       </p>
-                      <p className="text-sm font-medium text-foreground group-hover:text-accent-brand transition-colors duration-150">
+                      <p className="text-sm font-medium text-foreground group-hover:text-[#4a6e16] dark:group-hover:text-[#b8f25c] transition-colors duration-150">
                         {item.value}
                       </p>
                     </div>
@@ -342,7 +340,7 @@ export default function Contact() {
                   id="contact-submit-btn"
                   type="submit"
                   disabled={!isFormValid || formStatus.type === "loading"}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity duration-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[14px] bg-[#131316] dark:bg-white text-white dark:text-[#131316] text-sm font-semibold hover:opacity-90 transition-opacity duration-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {formStatus.type === "loading" ? (
                     <>

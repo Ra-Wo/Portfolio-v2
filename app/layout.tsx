@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -7,17 +7,18 @@ import { Analytics } from "@vercel/analytics/next";
 import { cn } from "@/lib/utils";
 import { siteMetadata } from "@/lib/data";
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-inter",
   display: "swap",
   preload: true,
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-bricolage",
   display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -27,11 +28,15 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteMetadata.siteUrl),
   title: siteMetadata.title,
   description: siteMetadata.description,
   keywords: siteMetadata.keywords,
   authors: [{ name: siteMetadata.author.name, url: siteMetadata.author.url }],
   creator: siteMetadata.creator,
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/avatar.png",
   },
@@ -42,12 +47,21 @@ export const metadata: Metadata = {
     siteName: siteMetadata.siteName,
     locale: siteMetadata.locale,
     type: "website",
+    images: [
+      {
+        url: "/avatar.png",
+        width: 800,
+        height: 800,
+        alt: siteMetadata.title,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteMetadata.title,
     description: siteMetadata.description,
     creator: siteMetadata.twitterHandle,
+    images: ["/avatar.png"],
   },
   robots: {
     index: true,
@@ -64,16 +78,16 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          dmSans.variable,
-          plusJakartaSans.variable,
+          inter.variable,
+          bricolageGrotesque.variable,
           jetbrainsMono.variable,
-          "antialiased min-h-screen bg-background text-foreground selection:bg-[#4285F4]/20 selection:text-foreground"
+          "antialiased min-h-screen bg-background text-foreground selection:bg-[#b8f25c]/45 selection:text-[#131316]"
         )}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem={true}
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <SmoothScroll />

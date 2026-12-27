@@ -12,13 +12,13 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border bg-background">
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 py-16">
+      <div className="max-w-[1120px] mx-auto px-6 sm:px-10 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand & Tagline */}
           <div className="md:col-span-7 space-y-5">
-            <h3 className="font-serif text-3xl text-foreground tracking-tight">
+            <h3 className="font-heading text-3xl font-bold text-foreground tracking-[-0.03em]">
               {footerData.brandName}
-              <span className="text-accent-brand">.</span>
+              <span className="inline-block w-2 h-2 rounded-full bg-[#b8f25c] ml-1 align-baseline" />
             </h3>
             <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
               {footerData.tagline}
