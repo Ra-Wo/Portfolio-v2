@@ -22,7 +22,7 @@ export default function Navigation() {
   const navItems = [
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
+    { name: "Projects", href: "/projects" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -31,6 +31,9 @@ export default function Navigation() {
     href: string
   ) => {
     setIsMenuOpen(false);
+    if (!href.startsWith("#")) {
+      return;
+    }
     if (pathname === "/") {
       e.preventDefault();
       const element = document.querySelector(href);
@@ -77,24 +80,39 @@ export default function Navigation() {
         <div className="hidden md:flex items-center gap-1">
           {navItems.map((item) => {
             const isProjectsActive =
-              item.href === "#projects" && pathname.startsWith("/projects");
-            return (
+              item.href === "/projects" && pathname.startsWith("/projects");
+            const linkHref = item.href.startsWith("#")
+              ? pathname === "/"
+                ? item.href
+                : `/${item.href}`
+              : item.href;
+            const linkClass = `px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors duration-200 ${
+              scrolled
+                ? isProjectsActive
+                  ? "bg-white/14 text-white"
+                  : "text-white/75 hover:text-white hover:bg-white/10"
+                : isProjectsActive
+                  ? "bg-foreground/8 text-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+            }`;
+            return item.href.startsWith("#") ? (
               <a
                 key={item.name}
-                href={pathname === "/" ? item.href : `/${item.href}`}
+                href={linkHref}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors duration-200 ${
-                  scrolled
-                    ? isProjectsActive
-                      ? "bg-white/14 text-white"
-                      : "text-white/75 hover:text-white hover:bg-white/10"
-                    : isProjectsActive
-                      ? "bg-foreground/8 text-foreground"
-                      : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
-                }`}
+                className={linkClass}
               >
                 {item.name}
               </a>
+            ) : (
+              <Link
+                key={item.name}
+                href={linkHref}
+                onClick={() => setIsMenuOpen(false)}
+                className={linkClass}
+              >
+                {item.name}
+              </Link>
             );
           })}
         </div>
@@ -147,16 +165,39 @@ export default function Navigation() {
       {isMenuOpen && (
         <div className="md:hidden px-4 sm:px-6 pt-2 pb-4 max-w-[720px] mx-auto">
           <div className="luma-card rounded-[22px] p-2 flex flex-col gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={pathname === "/" ? item.href : `/${item.href}`}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className="px-4 py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors duration-200"
-              >
-                {item.name}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const linkHref = item.href.startsWith("#")
+                ? pathname === "/"
+                  ? item.href
+                  : `/${item.href}`
+                : item.href;
+              const isProjectsActive =
+                item.href === "/projects" && pathname.startsWith("/projects");
+              const mobileLinkClass = `px-4 py-2.5 rounded-xl text-sm font-medium transition-colors duration-200 ${
+                isProjectsActive
+                  ? "bg-foreground/8 text-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+              }`;
+              return item.href.startsWith("#") ? (
+                <a
+                  key={item.name}
+                  href={linkHref}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={mobileLinkClass}
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  href={linkHref}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={mobileLinkClass}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}
