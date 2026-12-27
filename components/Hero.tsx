@@ -95,17 +95,6 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-4xl mx-auto space-y-7"
         >
-          {/* Availability Micro Pill */}
-          <div className="inline-flex items-center justify-center gap-2 pl-3 pr-3.5 py-1.5 rounded-full bg-background border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] text-xs font-medium leading-none text-foreground/80">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#84cc16] opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#65a30d] dark:bg-[#b8f25c]" />
-            </span>
-            <span className="leading-none">
-              Available for new projects &amp; full-time roles
-            </span>
-          </div>
-
           {/* Massive Bricolage Grotesque Two-Tone Display Headline */}
           <h1 className="font-heading text-[2.65rem] sm:text-6xl md:text-[4.85rem] font-bold tracking-[-0.045em] leading-[1.04] text-foreground text-balance relative">
             {/* Hidden offscreen measurer matching exact H1 typography */}
