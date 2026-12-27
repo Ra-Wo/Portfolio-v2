@@ -1,6 +1,25 @@
 import { PortableText } from "@portabletext/react";
+import type { ReactNode } from "react";
 import ProjectImage from "./project-image";
 import { PortableTextBlock } from "@/lib/sanity";
+
+function renderTableCell(text: string): ReactNode {
+  if (!text) return null;
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="font-mono text-[0.875em] px-1.5 py-0.5 rounded-md bg-muted border border-foreground/10 text-foreground whitespace-nowrap"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const components: any = {
@@ -43,6 +62,68 @@ const components: any = {
         </pre>
       </div>
     ),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    table: ({ value }: any) => {
+      const rows: Array<{ _key?: string; cells?: string[] }> = Array.isArray(
+        value?.rows
+      )
+        ? value.rows
+        : [];
+      if (rows.length === 0) return null;
+
+      const hasHeaderRow = value?.hasHeaderRow !== false;
+      const headerRow = hasHeaderRow ? rows[0] : null;
+      const bodyRows = hasHeaderRow ? rows.slice(1) : rows;
+      const colCount = rows.reduce(
+        (max, row) => Math.max(max, row.cells?.length || 0),
+        0
+      );
+
+      return (
+        <figure className="my-6">
+          <div className="overflow-x-auto rounded-2xl border border-foreground/10 bg-card shadow-xs">
+            <table className="w-full border-collapse text-left text-sm">
+              {headerRow && (
+                <thead className="bg-muted/60 border-b border-foreground/10">
+                  <tr>
+                    {Array.from({ length: colCount }).map((_, idx) => (
+                      <th
+                        key={idx}
+                        className="px-4 py-3 font-semibold text-foreground whitespace-nowrap"
+                      >
+                        {renderTableCell(headerRow.cells?.[idx] ?? "")}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+              )}
+              <tbody className="divide-y divide-foreground/10">
+                {bodyRows.map((row, rowIdx) => (
+                  <tr
+                    key={row._key || rowIdx}
+                    className="transition-colors hover:bg-muted/40"
+                  >
+                    {Array.from({ length: colCount }).map((_, cellIdx) => (
+                      <td
+                        key={cellIdx}
+                        className="px-4 py-3 text-muted-foreground align-top leading-relaxed"
+                      >
+                        {renderTableCell(row.cells?.[cellIdx] ?? "")}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {value?.caption && (
+            <figcaption className="text-center font-mono text-xs text-muted-foreground mt-2.5">
+              {value.caption}
+            </figcaption>
+          )}
+        </figure>
+      );
+    },
   },
   block: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

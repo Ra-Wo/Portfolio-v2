@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { RichContentInput } from "../components/RichContentInput";
 
 export const projectType = defineType({
   name: "project",
@@ -32,6 +33,9 @@ export const projectType = defineType({
       name: "content",
       title: "Detailed Content",
       type: "array",
+      components: {
+        input: RichContentInput,
+      },
       of: [
         {
           type: "block",
@@ -110,6 +114,9 @@ export const projectType = defineType({
               title: "Code",
             },
           ],
+        },
+        {
+          type: "table",
         },
       ],
     }),
