@@ -159,6 +159,12 @@ h6 {
 /* Subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--luma-line-strong) transparent;
 }
 
 ::-webkit-scrollbar-track {

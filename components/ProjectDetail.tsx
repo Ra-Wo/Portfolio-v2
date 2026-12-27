@@ -213,7 +213,7 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
 
         {/* Rich Text Content */}
         {project.content && project.content.length > 0 && (
-          <div className="pt-10 max-w-3xl">
+          <div className="pt-10 w-full">
             <RichText value={project.content} />
           </div>
         )}

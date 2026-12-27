@@ -110,23 +110,125 @@ function splitMarkdownRow(line: string): string[] {
   return trimmed.split("|").map((cell) => cell.trim());
 }
 
-function parseMarkdownTablePaste(text: string) {
+const LANGUAGE_ALIASES: Record<string, string> = {
+  js: "javascript",
+  javascript: "javascript",
+  ts: "typescript",
+  typescript: "typescript",
+  jsx: "jsx",
+  tsx: "jsx",
+  react: "jsx",
+  sh: "bash",
+  shell: "bash",
+  bash: "bash",
+  zsh: "bash",
+  console: "bash",
+  terminal: "bash",
+  go: "go",
+  golang: "go",
+  py: "python",
+  python: "python",
+  html: "html",
+  css: "css",
+  json: "json",
+  yml: "yaml",
+  yaml: "yaml",
+  sql: "sql",
+  md: "markdown",
+  markdown: "markdown",
+  text: "text",
+  txt: "text",
+  plain: "text",
+  plaintext: "text",
+};
+
+function normalizeLanguage(raw?: string | null): string | undefined {
+  if (!raw) return undefined;
+  const key = raw.trim().toLowerCase();
+  return LANGUAGE_ALIASES[key] || undefined;
+}
+
+function detectPreLanguage(preEl: Element): string | undefined {
+  // Check <code class="language-..."> or <pre class="language-...">
+  const candidates = [
+    preEl.querySelector("code")?.className || "",
+    preEl.className || "",
+    preEl.parentElement?.className || "",
+  ];
+
+  for (const cls of candidates) {
+    const langMatch = cls.match(/(?:^|\s)(?:language|lang)-([a-z0-9]+)/i);
+    if (langMatch) {
+      const normalized = normalizeLanguage(langMatch[1]);
+      if (normalized) return normalized;
+    }
+    const ghMatch = cls.match(/(?:^|\s)highlight-source-([a-z0-9]+)/i);
+    if (ghMatch) {
+      const normalized = normalizeLanguage(ghMatch[1]);
+      if (normalized) return normalized;
+    }
+  }
+
+  const dataLang =
+    preEl.getAttribute("data-language") ||
+    preEl.querySelector("code")?.getAttribute("data-language") ||
+    preEl.parentElement?.getAttribute("data-language");
+  return normalizeLanguage(dataLang);
+}
+
+function htmlPreToCodeBlock(preEl: Element) {
+  const codeEl = preEl.querySelector("code");
+  const raw = (codeEl ? codeEl.textContent : preEl.textContent) || "";
+  const code = raw.replace(/\r\n/g, "\n").replace(/\n+$/, "");
+  if (!code.trim()) {
+    return null;
+  }
+
+  const language = detectPreLanguage(preEl);
+  return {
+    _key: makeKey(),
+    _type: "codeBlock",
+    ...(language ? { language } : {}),
+    code,
+  };
+}
+
+function parseMarkdownPaste(text: string) {
   const lines = text.split(/\r?\n/);
   const blocks: Array<Record<string, unknown>> = [];
   let i = 0;
-  let foundTable = false;
+  let foundSpecial = false;
 
   while (i < lines.length) {
     const line = lines[i];
-    const nextLine = lines[i + 1];
+    const fenceMatch = line.match(/^```([a-z0-9_-]*)\s*$/i);
+    if (fenceMatch) {
+      foundSpecial = true;
+      const language = normalizeLanguage(fenceMatch[1]);
+      const codeLines: string[] = [];
+      i += 1;
+      while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) i += 1; // skip closing ```
+      blocks.push({
+        _key: makeKey(),
+        _type: "codeBlock",
+        ...(language ? { language } : {}),
+        code: codeLines.join("\n"),
+      });
+      continue;
+    }
 
+    const nextLine = lines[i + 1];
     if (
       line &&
       nextLine &&
       line.includes("|") &&
       isMarkdownSeparatorRow(nextLine)
     ) {
-      foundTable = true;
+      foundSpecial = true;
       const headerCells = splitMarkdownRow(line);
       const rows = [
         {
@@ -178,7 +280,7 @@ function parseMarkdownTablePaste(text: string) {
     i += 1;
   }
 
-  return foundTable ? blocks : null;
+  return foundSpecial ? blocks : null;
 }
 
 const tableDeserializerRule: DeserializerRule = {
@@ -196,6 +298,21 @@ const tableDeserializerRule: DeserializerRule = {
   },
 };
 
+const preDeserializerRule: DeserializerRule = {
+  deserialize(el, _next, createBlock) {
+    if (
+      el.nodeType === Node.ELEMENT_NODE &&
+      (el as Element).tagName.toLowerCase() === "pre"
+    ) {
+      const codeBlock = htmlPreToCodeBlock(el as Element);
+      if (codeBlock) {
+        return createBlock(codeBlock);
+      }
+    }
+    return undefined;
+  },
+};
+
 export function RichContentInput(props: ArrayOfObjectsInputProps) {
   const schemaType = props.schemaType as ArraySchemaType<PortableTextBlock>;
 
@@ -205,22 +322,22 @@ export function RichContentInput(props: ArrayOfObjectsInputProps) {
       if (!clipboardData) return undefined;
 
       const html = clipboardData.getData("text/html");
-      if (html && /<table[\s>]/i.test(html)) {
+      if (html && /<(table|pre)[\s>]/i.test(html)) {
         try {
           const blocks = htmlToBlocks(html, schemaType, {
-            rules: [tableDeserializerRule],
+            rules: [tableDeserializerRule, preDeserializerRule],
           });
           if (blocks.length > 0) {
             return { insert: blocks as unknown as TypedObject[] };
           }
         } catch (err) {
-          console.error("Failed to parse pasted HTML table:", err);
+          console.error("Failed to parse pasted HTML content:", err);
         }
       }
 
       const plainText = clipboardData.getData("text/plain");
-      if (plainText && plainText.includes("|")) {
-        const mdBlocks = parseMarkdownTablePaste(plainText);
+      if (plainText && (plainText.includes("|") || plainText.includes("```"))) {
+        const mdBlocks = parseMarkdownPaste(plainText);
         if (mdBlocks && mdBlocks.length > 0) {
           return { insert: mdBlocks as unknown as TypedObject[] };
         }

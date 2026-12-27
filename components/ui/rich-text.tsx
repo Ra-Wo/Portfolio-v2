@@ -55,7 +55,7 @@ const components: any = {
         )}
         <pre className="p-4 sm:p-5 overflow-x-auto bg-background/70 text-foreground">
           <code
-            className={`language-${value.language || "text"} font-mono text-xs sm:text-sm leading-relaxed`}
+            className={`language-${value.language || "text"} font-mono text-xs sm:text-[13px] leading-[1.4]`}
           >
             {value.code}
           </code>
